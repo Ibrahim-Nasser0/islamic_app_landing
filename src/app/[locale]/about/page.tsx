@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AboutPageView } from "@/components/AboutPageView";
+import { JsonLd } from "@/components/JsonLd";
 import {
   getAboutMessages,
   getCommonMessages,
   isValidLocale,
 } from "@/lib/i18n";
-import { buildLocaleMetadata } from "@/lib/seo";
+import { buildLocaleMetadata, buildSubpageJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -44,5 +45,20 @@ export default async function AboutPage({
     getAboutMessages(locale),
   ]);
 
-  return <AboutPageView locale={locale} common={common} messages={about} />;
+  const jsonLd = buildSubpageJsonLd({
+    locale,
+    path: "/about",
+    title: about.seo.title,
+    description: about.seo.description,
+    pageType: "AboutPage",
+    homeLabel: common.nav.home,
+    pageLabel: common.nav.about,
+  });
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <AboutPageView locale={locale} common={common} messages={about} />
+    </>
+  );
 }

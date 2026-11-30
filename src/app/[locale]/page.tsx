@@ -9,6 +9,7 @@ import { FooterSection } from "@/components/FooterSection";
 import { GoldHairlineDivider } from "@/components/GeometricMotifs";
 import { HeroSection } from "@/components/HeroSection";
 import { InteractiveLockscreenShowcase } from "@/components/InteractiveLockscreenShowcase";
+import { JsonLd } from "@/components/JsonLd";
 import { LandingStateProvider } from "@/components/LandingStateProvider";
 import { NativeReliabilitySection } from "@/components/NativeReliabilitySection";
 import { ReleasesTimelineSection } from "@/components/ReleasesTimelineSection";
@@ -24,7 +25,7 @@ import {
   isValidLocale,
 } from "@/lib/i18n";
 import { getLandingDynamicData } from "@/lib/landing-data";
-import { buildLocaleMetadata } from "@/lib/seo";
+import { buildHomeJsonLd, buildLocaleMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -66,6 +67,14 @@ export default async function LocalizedHomePage({
     getLandingDynamicData(),
   ]);
 
+  const jsonLd = buildHomeJsonLd({
+    locale,
+    siteName: common.seo.siteName,
+    description: home.seo.description,
+    releaseVersion: release.version,
+    faqItems: home.faqSection.items,
+  });
+
   return (
     <LandingStateProvider
       locale={locale}
@@ -73,6 +82,7 @@ export default async function LocalizedHomePage({
       initialDownloadCount={dynamicData.downloadCount}
       modalMessages={home.releaseModal}
     >
+      <JsonLd data={jsonLd} />
       <div className="min-h-screen">
         <SiteNoticeBanner
           notice={dynamicData.activeNotice}

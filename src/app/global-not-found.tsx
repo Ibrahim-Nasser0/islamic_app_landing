@@ -10,6 +10,9 @@ export default function GlobalNotFound() {
       className={sanctuaryFontClasses}
       style={{ colorScheme: "dark" }}
     >
+      <head>
+        <link rel="icon" href="/images/app_logo.png" type="image/png" />
+      </head>
       <body className="antialiased flex min-h-screen flex-col items-center justify-center bg-[#07100D] px-6 text-center text-[#F2EFE9]">
         <p className="font-sacred text-5xl font-bold text-[#D8B467]">404</p>
         <h1 className="font-sacred mt-4 text-2xl font-bold text-[#F4EFE4]">

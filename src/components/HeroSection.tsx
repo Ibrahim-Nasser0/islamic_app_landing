@@ -80,7 +80,7 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[var(--sanctuary-border)] bg-gradient-to-b from-[#07100D] via-[#0B1713] to-[#07100D] py-14 sm:py-20 lg:py-24"
+      className="scroll-mt-28 relative overflow-hidden border-b border-[var(--sanctuary-border)] bg-gradient-to-b from-[#07100D] via-[#0B1713] to-[#07100D] py-14 sm:py-20 lg:py-24"
     >
       <div className="text-[#2A8772]">
         <OctagramPatternOverlay />

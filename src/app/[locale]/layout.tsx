@@ -27,13 +27,28 @@ export async function generateMetadata({
     title: common.seo.defaultTitle,
     description: common.seo.defaultDescription,
     icons: {
-      icon: "/images/app_logo.png",
+      icon: [{ url: "/images/app_logo.png", type: "image/png" }],
+      shortcut: "/images/app_logo.png",
       apple: "/images/app_logo.png",
     },
     openGraph: {
       title: common.seo.siteName,
       description: common.seo.ogDescription,
       type: "website",
+      images: [
+        {
+          url: "/images/app_logo.png",
+          width: 512,
+          height: 512,
+          alt: common.seo.siteName,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary",
+      title: common.seo.siteName,
+      description: common.seo.ogDescription,
+      images: ["/images/app_logo.png"],
     },
   };
 }

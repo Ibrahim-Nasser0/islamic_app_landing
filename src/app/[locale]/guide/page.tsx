@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuidePageView } from "@/components/GuidePageView";
+import { JsonLd } from "@/components/JsonLd";
 import {
   getCommonMessages,
   getGuideMessages,
   isValidLocale,
 } from "@/lib/i18n";
-import { buildLocaleMetadata } from "@/lib/seo";
+import { buildLocaleMetadata, buildSubpageJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -44,5 +45,20 @@ export default async function GuidePage({
     getGuideMessages(locale),
   ]);
 
-  return <GuidePageView locale={locale} common={common} messages={guide} />;
+  const jsonLd = buildSubpageJsonLd({
+    locale,
+    path: "/guide",
+    title: guide.seo.title,
+    description: guide.seo.description,
+    pageType: "TechArticle",
+    homeLabel: common.nav.home,
+    pageLabel: common.nav.guide,
+  });
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <GuidePageView locale={locale} common={common} messages={guide} />
+    </>
+  );
 }

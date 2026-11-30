@@ -17,6 +17,7 @@ export function proxy(request: NextRequest) {
     pathname.startsWith("/admin") ||
     pathname === "/sitemap.xml" ||
     pathname === "/robots.txt" ||
+    pathname === "/manifest.webmanifest" ||
     pathname === "/favicon.ico" ||
     PUBLIC_FILE_RE.test(pathname)
   ) {
@@ -74,6 +75,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|manifest.webmanifest).*)",
   ],
 };

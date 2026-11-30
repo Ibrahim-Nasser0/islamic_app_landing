@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { PrivacyPageView } from "@/components/PrivacyPageView";
 import {
   getCommonMessages,
   getPrivacyMessages,
   isValidLocale,
 } from "@/lib/i18n";
-import { buildLocaleMetadata } from "@/lib/seo";
+import { buildLocaleMetadata, buildSubpageJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -44,5 +45,20 @@ export default async function PrivacyPage({
     getPrivacyMessages(locale),
   ]);
 
-  return <PrivacyPageView locale={locale} common={common} messages={privacy} />;
+  const jsonLd = buildSubpageJsonLd({
+    locale,
+    path: "/privacy",
+    title: privacy.seo.title,
+    description: privacy.seo.description,
+    pageType: "WebPage",
+    homeLabel: common.nav.home,
+    pageLabel: common.nav.privacy,
+  });
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <PrivacyPageView locale={locale} common={common} messages={privacy} />
+    </>
+  );
 }

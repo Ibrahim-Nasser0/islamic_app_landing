@@ -37,7 +37,26 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
   }, []);
 
   const homePath = buildLocalizedPath(locale, "/");
+  const heroHref = isHome ? "#top" : buildLocalizedPath(locale, "/#top");
   const downloadHref = isHome ? "#download" : buildLocalizedPath(locale, "/#download");
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setMenuOpen(false);
+    if (!isHome) return;
+    const heroEl = document.getElementById("top");
+    if (!heroEl) return;
+    e.preventDefault();
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    heroEl.scrollIntoView({
+      behavior: prefersReduced ? "auto" : "smooth",
+      block: "start",
+    });
+    if (window.location.hash !== "#top") {
+      window.history.replaceState(null, "", "#top");
+    }
+  };
 
   // Top-level navigation strictly consists of real pages (Hick's & Jakob's Law)
   const navItems = [
@@ -100,7 +119,8 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
       >
         {/* Illuminated Octagonal Medallion Crest + Calligraphic Brand */}
         <Link
-          href={homePath}
+          href={heroHref}
+          onClick={handleLogoClick}
           className="group flex items-center gap-3.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
         >
           <div className="relative flex h-11 w-11 shrink-0 items-center justify-center">
