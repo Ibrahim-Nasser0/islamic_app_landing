@@ -416,6 +416,12 @@
     "manualOverrideBanner": "You manually selected this build instead of automatic device matching.",
     "resetAutoBtn": "Use auto-detected build",
     "selectedBadge": "Active",
+    "integrityTitle": "Verify File Integrity (SHA-256)",
+    "integrityCopyBtn": "Copy Hash",
+    "integrityCopiedBtn": "Copied ✓",
+    "integrityChecksumsLink": "Official Checksums (SHA256SUMS)",
+    "integrityVerifyHint": "Match this SHA-256 checksum after downloading to verify the APK has not been altered, and audit automated builds on GitHub.",
+    "integrityPendingHint": "Detailed artifact checksums are published on GitHub Releases.",
     "selectArchTitle": "Available Builds Guide — pick manually if downloading for another device:",
     "archLabels": {
       "arm64-v8a": {

@@ -4,11 +4,13 @@ import dynamic from "next/dynamic";
 import { useState, useSyncExternalStore } from "react";
 import {
   Check,
+  Copy,
   Cpu,
   Download,
   ExternalLink,
   RotateCcw,
   Share2,
+  ShieldCheck,
 } from "lucide-react";
 import { ApkArch, resolveApkVariant } from "@/lib/device-apk";
 import { buildTrackedDownloadPath } from "@/lib/download-url";
@@ -48,6 +50,7 @@ export function DownloadSection({
 
   const isAr = locale === "ar";
   const [sharedCopied, setSharedCopied] = useState(false);
+  const [shaCopied, setShaCopied] = useState(false);
   const [selectedArchOverride, setSelectedArchOverride] =
     useState<ApkArch | null>(null);
 
@@ -64,6 +67,7 @@ export function DownloadSection({
     : null;
   const displaySizeMb = activeVariant?.sizeMb ?? release.fileSizeMb;
   const displayFileName = activeVariant?.fileName ?? release.fileName;
+  const displaySha256 = activeVariant?.sha256 ?? release.sha256;
 
   const trackedDownloadHref = buildTrackedDownloadPath({
     source: "download_section",
@@ -86,6 +90,17 @@ export function DownloadSection({
       await navigator.clipboard.writeText(window.location.href);
       setSharedCopied(true);
       setTimeout(() => setSharedCopied(false), 2000);
+    } catch {
+      // Clipboard ignored if unsupported
+    }
+  };
+
+  const handleCopySha256 = async () => {
+    if (!displaySha256) return;
+    try {
+      await navigator.clipboard.writeText(displaySha256);
+      setShaCopied(true);
+      setTimeout(() => setShaCopied(false), 2000);
     } catch {
       // Clipboard ignored if unsupported
     }
@@ -258,6 +273,54 @@ export function DownloadSection({
               </div>
             </div>
           )}
+
+          <div className="mt-4 rounded-2xl border border-[#D8B467]/25 bg-[#07100D]/80 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#F5DFA4]">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#2A8772]" />
+                <span>{t.integrityTitle}</span>
+              </div>
+              <a
+                href={release.checksumsFileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#D8B467] underline-offset-4 hover:underline"
+              >
+                <span>{t.integrityChecksumsLink}</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+
+            {displaySha256 ? (
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D8B467]/20 bg-[#0D1915] px-3 py-2">
+                <code className="font-latin text-[11px] break-all text-[#D7E0DC]">
+                  {displaySha256}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => void handleCopySha256()}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#D8B467]/35 bg-[#12231D] px-2.5 py-1 text-[11px] font-semibold text-[#F5DFA4] transition-colors hover:border-[#D8B467]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
+                >
+                  {shaCopied ? (
+                    <Check className="h-3 w-3 text-[#10B981]" />
+                  ) : (
+                    <Copy className="h-3 w-3 text-[#D8B467]" />
+                  )}
+                  <span>
+                    {shaCopied ? t.integrityCopiedBtn : t.integrityCopyBtn}
+                  </span>
+                </button>
+              </div>
+            ) : (
+              <p className="mt-2 text-[11px] text-[#92A49B]">
+                {t.integrityPendingHint}
+              </p>
+            )}
+
+            <p className="mt-2 text-[11px] leading-relaxed text-[#92A49B]">
+              {t.integrityVerifyHint}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-col items-center justify-center rounded-3xl border border-[var(--sanctuary-border)] bg-[var(--sanctuary-paper)] p-6 text-center lg:col-span-4">

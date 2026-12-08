@@ -8,10 +8,11 @@
   "eyebrow": "Full Transparency • App & Web",
   "title": "Zad Al-Muslim Privacy Policy",
   "subtitle": "Zad Al-Muslim is built as an open-source ongoing charity (Sadaqah Jariyah). We are committed to protecting your privacy with zero ads and zero commercial tracking across both the mobile app and this official website.",
-  "lastUpdated": "Last updated: November 2026",
+  "lastUpdated": "Last updated: December 2026",
   "badges": [
     "Zero Ads",
     "Zero Behavioral Trackers",
+    "Offline-First Core",
     "App Data Stays On Device"
   ],
   "quickNavApp": "Mobile App Privacy",
@@ -23,11 +24,11 @@
     "subtitle": "The app does not require registration or email sign-in. All worship progress and preferences remain stored locally on your device.",
     "cards": [
       {
-        "title": "Local-First Worship Storage",
+        "title": "Local-First Storage & Offline Core",
         "badge": "100% On-Device",
         "points": [
-          "Quran reading bookmarks, daily Azkar progress, Tasbih counts, and Muezzin preferences are stored locally on your device only.",
-          "This data is never uploaded to external tracking servers and cannot be accessed by us.",
+          "Quran, 16,674 Hadiths, Azkar, Tasbih, Prayer Times, Adhan, Qibla compass, and even bundled Cairo/Amiri fonts run completely offline without network-state tracking.",
+          "No account is required, and automatic cloud backup is disabled (allowBackup=false) so your bookmarks, preferences, and worship logs stay strictly on your device.",
           "Uninstalling the app removes all locally stored app data from your device."
         ]
       },
@@ -49,11 +50,12 @@
         ]
       },
       {
-        "title": "Zero Ads & Zero Analytics SDKs",
+        "title": "Zero Ads, Least Privilege & File Integrity",
         "badge": "Zero Trackers",
         "points": [
-          "The app contains no advertising networks, behavioral analytics SDKs, or user profiling tools.",
-          "The source code is openly auditable in our public GitHub repository."
+          "The app contains zero ad networks or behavioral analytics SDKs, and unnecessary permissions have been stripped under the principle of least privilege.",
+          "The INTERNET permission exists strictly for on-demand OpenStreetMap loading when you explicitly open Nearby Mosques, with zero background network calls.",
+          "Every official APK is published with a verifiable SHA-256 checksum on the website and GitHub Releases alongside auditable open-source code."
         ]
       }
     ]

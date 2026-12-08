@@ -6,6 +6,7 @@ export interface ApkVariant {
   fileName: string;
   sizeMb: string | null;
   downloadCount: number;
+  sha256?: string | null;
 }
 
 export interface DeviceDetectionResult {

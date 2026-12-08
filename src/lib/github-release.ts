@@ -8,9 +8,11 @@ import {
 export interface ReleaseDownloadInfo {
   downloadUrl: string;
   releasesPageUrl: string;
+  checksumsFileUrl: string;
   version: string;
   fileName: string | null;
   fileSizeMb: string | null;
+  sha256: string | null;
   publishedAt: string | null;
   releaseNotes: string | null;
   hasDirectApk: boolean;
@@ -37,6 +39,7 @@ export interface GitHubReleasesAggregate {
 interface GitHubAsset {
   name?: string;
   size?: number;
+  digest?: string | null;
   download_count?: number;
   browser_download_url?: string;
 }
@@ -50,7 +53,43 @@ interface GitHubReleaseResponse {
   assets?: GitHubAsset[];
 }
 
-function pickPrimaryApkAsset(assets: GitHubAsset[] | undefined) {
+function normalizeSha256Digest(digest: string | null | undefined): string | null {
+  if (typeof digest !== "string") return null;
+  const trimmed = digest.trim().toLowerCase();
+  const hex = trimmed.startsWith("sha256:") ? trimmed.slice(7) : trimmed;
+  return /^[a-f0-9]{64}$/.test(hex) ? hex : null;
+}
+
+async function fetchSha256SumsMap(
+  checksumsUrl: string | undefined
+): Promise<Map<string, string>> {
+  const result = new Map<string, string>();
+  if (!checksumsUrl || !checksumsUrl.startsWith("https://")) return result;
+  try {
+    const res = await fetch(checksumsUrl, {
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return result;
+    const text = await res.text();
+    for (const line of text.split(/\r?\n/)) {
+      const match = line.trim().match(/^([a-fA-F0-9]{64})\s+\*?(.+)$/);
+      if (match) {
+        const fileName = match[2].trim().split("/").pop()?.toLowerCase();
+        if (fileName) {
+          result.set(fileName, match[1].toLowerCase());
+        }
+      }
+    }
+  } catch {
+    // Checksum file unavailable; continue safely with asset digest fallback
+  }
+  return result;
+}
+
+function pickPrimaryApkAsset(
+  assets: GitHubAsset[] | undefined,
+  sha256Map?: Map<string, string>
+) {
   const apkAssets = (assets ?? []).filter(
     (a): a is GitHubAsset & { name: string; browser_download_url: string } =>
       typeof a.name === "string" &&
@@ -62,6 +101,10 @@ function pickPrimaryApkAsset(assets: GitHubAsset[] | undefined) {
   for (const asset of apkAssets) {
     const arch = inferArchFromAssetName(asset.name);
     if (!variantMap.has(arch)) {
+      const sha256 =
+        normalizeSha256Digest(asset.digest) ??
+        sha256Map?.get(asset.name.toLowerCase()) ??
+        null;
       variantMap.set(arch, {
         arch,
         url: asset.browser_download_url,
@@ -72,6 +115,7 @@ function pickPrimaryApkAsset(assets: GitHubAsset[] | undefined) {
             : null,
         downloadCount:
           typeof asset.download_count === "number" ? asset.download_count : 0,
+        sha256,
       });
     }
   }
@@ -99,9 +143,11 @@ export async function getLatestReleaseInfo(): Promise<ReleaseDownloadInfo> {
   const fallback: ReleaseDownloadInfo = {
     downloadUrl: siteConfig.githubReleasesUrl,
     releasesPageUrl: siteConfig.githubAllReleasesUrl,
+    checksumsFileUrl: siteConfig.githubReleasesUrl,
     version: siteConfig.defaultVersion,
     fileName: null,
     fileSizeMb: null,
+    sha256: null,
     publishedAt: null,
     releaseNotes: null,
     hasDirectApk: false,
@@ -121,7 +167,26 @@ export async function getLatestReleaseInfo(): Promise<ReleaseDownloadInfo> {
 
     if (!res.ok) return fallback;
     const data = (await res.json()) as GitHubReleaseResponse;
-    const { primary: apkAsset, variants } = pickPrimaryApkAsset(data.assets);
+    const checksumAsset = (data.assets ?? []).find(
+      (a) =>
+        typeof a.name === "string" &&
+        a.name.toUpperCase() === "SHA256SUMS.TXT" &&
+        typeof a.browser_download_url === "string"
+    );
+
+    const hasAllDigests = (data.assets ?? [])
+      .filter((a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"))
+      .every((a) => normalizeSha256Digest(a.digest) !== null);
+
+    const sha256Map =
+      !hasAllDigests && checksumAsset?.browser_download_url
+        ? await fetchSha256SumsMap(checksumAsset.browser_download_url)
+        : undefined;
+
+    const { primary: apkAsset, variants } = pickPrimaryApkAsset(data.assets, sha256Map);
+    const primaryVariant = apkAsset
+      ? variants.find((v) => v.fileName === apkAsset.name)
+      : variants[0];
 
     const sizeMb =
       apkAsset?.size && apkAsset.size > 0
@@ -136,9 +201,12 @@ export async function getLatestReleaseInfo(): Promise<ReleaseDownloadInfo> {
     return {
       downloadUrl: apkAsset?.browser_download_url ?? data.html_url ?? fallback.downloadUrl,
       releasesPageUrl: data.html_url ?? fallback.releasesPageUrl,
+      checksumsFileUrl:
+        checksumAsset?.browser_download_url ?? data.html_url ?? fallback.checksumsFileUrl,
       version: data.tag_name ?? siteConfig.defaultVersion,
       fileName: apkAsset?.name ?? null,
       fileSizeMb: sizeMb,
+      sha256: primaryVariant?.sha256 ?? normalizeSha256Digest(apkAsset?.digest),
       publishedAt: data.published_at ?? null,
       releaseNotes: cleanNotes,
       hasDirectApk: Boolean(apkAsset?.browser_download_url),

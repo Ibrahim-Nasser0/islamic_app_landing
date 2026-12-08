@@ -23,6 +23,8 @@ export const siteConfig = {
     if (vercel) {
       return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
     }
-    return "http://localhost:3000";
+    return process.env.NODE_ENV === "development"
+      ? "http://localhost:3000"
+      : "https://zad-almuslim-lac.vercel.app";
   },
 } as const;
