@@ -212,6 +212,65 @@ body {
   animation: eq-bar 0.8s ease-in-out 0.15s infinite;
 }
 
+@keyframes sanctuary-rise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-sanctuary-rise {
+  animation: sanctuary-rise 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Progressive scroll reveals (visible by default on SSR and no-JS) */
+.sanctuary-reveal {
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.sanctuary-reveal[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+}
+
+.sanctuary-reveal[data-reveal="hidden-side"] {
+  opacity: 0;
+  transform: translate3d(18px, 10px, 0);
+}
+
+[dir="ltr"] .sanctuary-reveal[data-reveal="hidden-side"] {
+  transform: translate3d(-18px, 10px, 0);
+}
+
+.sanctuary-reveal[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.sanctuary-line-draw {
+  transform-origin: right center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[dir="ltr"] .sanctuary-line-draw {
+  transform-origin: left center;
+}
+
+.sanctuary-line-draw[data-reveal="hidden"] {
+  transform: scaleX(0.18);
+}
+
+.sanctuary-line-draw[data-reveal="visible"] {
+  transform: scaleX(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-rosette-ring,
   .animate-rosette-ring-delayed,
@@ -219,7 +278,19 @@ body {
   .animate-eq-1,
   .animate-eq-2,
   .animate-eq-3,
-  .animate-eq-4 {
+  .animate-eq-4,
+  .animate-sanctuary-rise {
     animation: none !important;
+  }
+
+  .sanctuary-reveal,
+  .sanctuary-reveal[data-reveal="hidden"],
+  .sanctuary-reveal[data-reveal="hidden-side"],
+  .sanctuary-reveal[data-reveal="visible"],
+  .sanctuary-line-draw {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
   }
 }

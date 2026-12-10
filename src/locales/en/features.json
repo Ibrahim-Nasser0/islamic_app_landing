@@ -38,12 +38,48 @@
     }
   ],
   "filterLabel": "Filter features by category",
+  "scrollChaptersEyebrow": "Architectural Story • 4 Connected Chapters",
+  "topicGuideLinkLabel": "Read deep-dive guide for this pillar",
   "categories": [
-    { "id": "all", "label": "All (15)" },
-    { "id": "prayers", "label": "Prayer & Adhan" },
-    { "id": "sacred", "label": "Quran, Hadith & Azkar" },
-    { "id": "worship", "label": "Tracking & Seasons" },
-    { "id": "privacy", "label": "Privacy & Readiness" }
+    { "id": "all", "label": "All — Full Story (15)" },
+    { "id": "prayers", "label": "01 • Prayer & Adhan" },
+    { "id": "sacred", "label": "02 • Quran, Hadith & Azkar" },
+    { "id": "worship", "label": "03 • Tracking & Seasons" },
+    { "id": "privacy", "label": "04 • Privacy & Readiness" }
+  ],
+  "chapters": [
+    {
+      "id": "prayers",
+      "numeral": "01",
+      "eyebrow": "Chapter One • Reliability & Presence",
+      "title": "Prayer Times, Lockscreen Adhan & Qibla — Built Never to Cut Off",
+      "summary": "From local astronomical timing math and isolated MediaPlayback Adhan over lockscreen, to gentle 'Prayed ✓' check-ins, haptic Qibla, and on-demand nearby mosques.",
+      "topicPath": "/prayer-times-adhan"
+    },
+    {
+      "id": "sacred",
+      "numeral": "02",
+      "eyebrow": "Chapter Two • Sacred Texts & Remembrance",
+      "title": "Uthmani Mushaf, 16,674 Offline Hadiths & Timed Azkar",
+      "summary": "Bundled Amiri Quran recitation with Daily Wird progress, millisecond FTS5 search across 16,674 Hadiths, categorized Duas, and two-way lockscreen Azkar sync.",
+      "topicPath": "/hadith-prophetic-sunnah"
+    },
+    {
+      "id": "worship",
+      "numeral": "03",
+      "eyebrow": "Chapter Three • Consistency & Sacred Seasons",
+      "title": "Worship Analytics, Hijri Calendar (±4d), Ramadan & Salawat ﷺ",
+      "summary": "Quiet personal tracking for prayers, fasting, Khatma streaks, and periodic 'Salli Ala Muhammad ﷺ' (+1) reminders alongside Ramadan Suhoor/Taraweeh and Makkah Eid Takbeerat.",
+      "topicPath": "/quran-islamic-tools"
+    },
+    {
+      "id": "privacy",
+      "numeral": "04",
+      "eyebrow": "Chapter Four • Trust & Stewardship",
+      "title": "Strict On-Device Privacy, Zero Ads & Permission Diagnostics",
+      "summary": "Dedicated as open-source Sadaqah Jariyah with zero accounts or trackers — pairing SHA-256 verified APK builds with instant alarm-readiness checks.",
+      "topicPath": "/privacy"
+    }
   ],
   "items": [
     {
