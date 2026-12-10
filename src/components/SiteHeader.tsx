@@ -36,9 +36,35 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close mobile drawer on Escape key or desktop resize
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    const onResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
+
   const homePath = buildLocalizedPath(locale, "/");
   const heroHref = isHome ? "#top" : buildLocalizedPath(locale, "/#top");
-  const downloadHref = isHome ? "#download" : buildLocalizedPath(locale, "/#download");
+  const downloadHref = isHome
+    ? "#download"
+    : buildLocalizedPath(locale, "/#download");
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setMenuOpen(false);
@@ -58,7 +84,7 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
     }
   };
 
-  // Top-level navigation strictly consists of real pages (Hick's & Jakob's Law)
+  // Top-level navigation strictly consists of 5 real pages (Hick's & Jakob's Law)
   const navItems = [
     {
       id: "home" as const,
@@ -94,10 +120,14 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#060E0B]/92 backdrop-blur-xl transition-all duration-300">
-      {/* Top Sacred Basmala Threshold Frieze (gently collapses on scroll) */}
+    <header
+      className={`sticky top-0 z-40 bg-[#060E0B]/96 transition-shadow duration-300 motion-reduce:transition-none ${
+        scrolled ? "shadow-[0_10px_28px_rgba(0,0,0,0.45)]" : ""
+      }`}
+    >
+      {/* Top Sacred Basmala Threshold Frieze (collapses smoothly on scroll) */}
       <div
-        className={`overflow-hidden border-b border-[#D8B467]/12 bg-[#040A08]/90 transition-all duration-300 ${
+        className={`overflow-hidden border-b border-[#D8B467]/12 bg-[#040A08] transition-all duration-300 motion-reduce:transition-none ${
           scrolled ? "max-h-0 border-b-0 opacity-0" : "max-h-9 opacity-100"
         }`}
       >
@@ -118,7 +148,7 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
 
       {/* Main Architectural Sanctuary Bar */}
       <div
-        className={`sanctuary-container flex items-center justify-between gap-3 transition-all duration-300 ${
+        className={`sanctuary-container flex items-center justify-between gap-3 transition-[padding] duration-300 motion-reduce:transition-none ${
           scrolled ? "py-2" : "py-2.5 sm:py-3"
         }`}
       >
@@ -131,9 +161,9 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
           <div className="relative flex h-11 w-11 shrink-0 items-center justify-center">
             <span
               aria-hidden="true"
-              className="absolute inset-0.5 rotate-45 rounded-lg border border-[#D8B467]/30 bg-[#1B5E4F]/15 transition-transform duration-500 group-hover:rotate-[60deg]"
+              className="absolute inset-0.5 rotate-45 rounded-lg border border-[#D8B467]/35 bg-[#1B5E4F]/15 transition-transform duration-500 group-hover:rotate-[60deg] motion-reduce:transition-none"
             />
-            <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-[#D8B467]/50 bg-[#0D1E18] p-0.5 shadow-[inset_0_1px_0_rgba(245,223,164,0.22)]">
+            <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-[#D8B467]/55 bg-[#0D1E18] p-0.5 shadow-[inset_0_1px_0_rgba(245,223,164,0.22)]">
               <Image
                 src="/images/app_logo.png"
                 alt={messages.brand}
@@ -154,10 +184,10 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
           </div>
         </Link>
 
-        {/* Desktop Unified Page Navigation Ribbon */}
+        {/* Desktop Unified Page Navigation Ribbon (Gold Active Underline — Keeps Download CTA Distinct) */}
         <nav
           aria-label={messages.brand}
-          className="hidden items-center rounded-2xl border border-[#D8B467]/20 bg-[#0A1612]/90 px-2 py-1 shadow-[inset_0_1px_0_rgba(216,180,103,0.08)] lg:flex"
+          className="hidden items-center rounded-xl border border-[#D8B467]/22 bg-[#091410] px-1.5 py-1 lg:flex"
         >
           {navItems.map((item, idx) => {
             const isCurrent = activePage === item.id;
@@ -166,36 +196,42 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
                 {idx > 0 && (
                   <span
                     aria-hidden="true"
-                    className="mx-1 h-1 w-1 rotate-45 bg-[#D8B467]/35"
+                    className="mx-1 h-1 w-1 rotate-45 bg-[#D8B467]/30"
                   />
                 )}
                 <Link
                   href={item.href}
                   aria-current={isCurrent ? "page" : undefined}
-                  className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
+                  className={`relative flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
                     isCurrent
-                      ? "border border-[#D8B467]/40 bg-gradient-to-b from-[#1B5E4F]/75 to-[#124035]/75 text-[#F6E2A8]"
-                      : "border border-transparent text-[#98ABA2] hover:bg-white/[0.03] hover:text-[#E5C67E]"
+                      ? "bg-[#0F211B] text-[#F6E2A8]"
+                      : "text-[#98ABA2] hover:bg-white/[0.03] hover:text-[#E5C67E]"
                   }`}
                 >
                   {isCurrent && (
                     <RubElHizbMark className="h-2.5 w-2.5 shrink-0 text-[#E5C67E]" />
                   )}
                   <span>{item.label}</span>
+                  {isCurrent && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-2.5 bottom-0 left-2.5 h-[2px] bg-gradient-to-r from-transparent via-[#E0B866] to-transparent"
+                    />
+                  )}
                 </Link>
               </div>
             );
           })}
         </nav>
 
-        {/* Actions: Locale Switcher, Download Section CTA & Mobile Drawer Toggle */}
+        {/* Actions: Locale Switcher, Primary Download CTA & Mobile Drawer Toggle */}
         <div className="flex items-center gap-2">
           <Link
             href={switchHref}
             hrefLang={nextLocale}
             onClick={persistLocaleCookie}
             aria-label={messages.nav.switchLocaleAria}
-            className="flex h-11 items-center gap-1.5 rounded-xl border border-[#D8B467]/25 bg-[#0B1813] px-3 text-xs font-semibold text-[#F2EFE9] transition-colors hover:border-[#D8B467]/55 hover:bg-[#10221C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
+            className="flex h-11 items-center gap-1.5 rounded-xl border border-[#D8B467]/25 bg-[#0A1612] px-3 text-xs font-semibold text-[#F2EFE9] transition-colors hover:border-[#D8B467]/55 hover:bg-[#10221C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
           >
             <Globe className="h-3.5 w-3.5 text-[#D8B467]" />
             <span>{messages.nav.switchLocaleLabel}</span>
@@ -203,7 +239,7 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
 
           <Link
             href={downloadHref}
-            className="hidden h-11 items-center gap-2 rounded-xl border border-[#D8B467]/45 bg-gradient-to-b from-[#216E5C] to-[#13473B] px-4 text-xs font-bold text-[#FBF7ED] shadow-[inset_0_1px_0_rgba(245,223,164,0.22)] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] active:scale-[0.98] sm:inline-flex"
+            className="hidden h-11 items-center gap-2 rounded-xl border border-[#D8B467]/50 bg-gradient-to-b from-[#216E5C] to-[#13473B] px-4 text-xs font-bold text-[#FBF7ED] shadow-[inset_0_1px_0_rgba(245,223,164,0.22)] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] active:scale-[0.98] sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5 text-[#F2D184]" />
             <span>{messages.nav.download}</span>
@@ -216,58 +252,65 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
             aria-label={
               menuOpen ? messages.nav.closeMenuLabel : messages.nav.menuLabel
             }
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D8B467]/25 bg-[#0B1813] text-[#E5C67E] transition-colors hover:border-[#D8B467]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D8B467]/25 bg-[#0A1612] text-[#E5C67E] transition-colors hover:border-[#D8B467]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] lg:hidden"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Collapsible Mobile Sanctuary Drawer */}
+      {/* Collapsible Mobile Sanctuary Drawer + Click-Outside Backdrop */}
       {menuOpen && (
-        <div className="relative border-t border-[#D8B467]/15 bg-[#08130F]/98 px-5 py-4 lg:hidden">
-          <ManuscriptCorners color="rgba(216, 180, 103, 0.35)" />
-          <nav
-            aria-label={messages.nav.menuLabel}
-            className="relative mx-auto flex max-w-md flex-col gap-1.5"
-          >
-            {navItems.map((item) => {
-              const isCurrent = activePage === item.id;
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  aria-current={isCurrent ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                  className={`flex min-h-11 items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
-                    isCurrent
-                      ? "border border-[#D8B467]/35 bg-[#1B5E4F]/45 text-[#F6E2A8]"
-                      : "text-[#C5D2CC] hover:bg-white/[0.04] hover:text-[#E5C67E]"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  <RubElHizbMark
-                    className={`h-3 w-3 ${
-                      isCurrent ? "text-[#E5C67E]" : "text-[#D8B467]/35"
-                    }`}
-                  />
-                </Link>
-              );
-            })}
-            <Link
-              href={downloadHref}
-              onClick={() => setMenuOpen(false)}
-              className="mt-2 flex h-11 items-center justify-center gap-2 rounded-xl border border-[#D8B467]/45 bg-gradient-to-b from-[#216E5C] to-[#13473B] text-sm font-bold text-[#FBF7ED] shadow-[inset_0_1px_0_rgba(245,223,164,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:hidden"
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+            className="fixed inset-0 top-[61px] z-30 bg-black/60 lg:hidden"
+          />
+          <div className="animate-sanctuary-rise relative z-40 border-t border-[#D8B467]/20 bg-[#07120E] px-5 py-4 shadow-[0_18px_42px_rgba(0,0,0,0.6)] lg:hidden">
+            <ManuscriptCorners color="rgba(216, 180, 103, 0.35)" />
+            <nav
+              aria-label={messages.nav.menuLabel}
+              className="relative mx-auto flex max-w-md flex-col gap-1.5"
             >
-              <Download className="h-4 w-4 text-[#F2D184]" />
-              <span>{messages.nav.download}</span>
-            </Link>
-          </nav>
-        </div>
+              {navItems.map((item) => {
+                const isCurrent = activePage === item.id;
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    aria-current={isCurrent ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex min-h-11 items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
+                      isCurrent
+                        ? "border border-[#D8B467]/40 bg-[#0F211B] text-[#F6E2A8]"
+                        : "text-[#C5D2CC] hover:bg-white/[0.04] hover:text-[#E5C67E]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <RubElHizbMark
+                      className={`h-3 w-3 ${
+                        isCurrent ? "text-[#E5C67E]" : "text-[#D8B467]/35"
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
+              <Link
+                href={downloadHref}
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 flex h-11 items-center justify-center gap-2 rounded-xl border border-[#D8B467]/50 bg-gradient-to-b from-[#216E5C] to-[#13473B] text-sm font-bold text-[#FBF7ED] shadow-[inset_0_1px_0_rgba(245,223,164,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:hidden"
+              >
+                <Download className="h-4 w-4 text-[#F2D184]" />
+                <span>{messages.nav.download}</span>
+              </Link>
+            </nav>
+          </div>
+        </>
       )}
 
       {/* Bottom Gold Hairline with Central Rub el-Hizb Keystone */}
-      <div className="relative h-px w-full bg-gradient-to-r from-transparent via-[#D8B467]/38 to-transparent">
+      <div className="relative h-px w-full bg-gradient-to-r from-transparent via-[#D8B467]/40 to-transparent">
         <span
           aria-hidden="true"
           className="absolute top-1/2 left-1/2 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#D8B467]/40 bg-[#07100D]"
