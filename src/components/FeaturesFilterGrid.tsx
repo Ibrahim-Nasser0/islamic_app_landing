@@ -12,14 +12,15 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  CircleDot,
   Compass,
   Heart,
+  Layers,
   MapPin,
   Moon,
   ScrollText,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Volume2,
 } from "lucide-react";
 import { buildLocalizedPath, FeaturesMessages, Locale } from "@/lib/i18n";
@@ -41,7 +42,7 @@ const FEATURE_ICONS = {
   bookmark: Bookmark,
   heart: Heart,
   scroll: ScrollText,
-  sparkles: Sparkles,
+  sparkles: CircleDot,
   "bar-chart": BarChart3,
   calendar: Calendar,
   moon: Moon,
@@ -250,7 +251,7 @@ export function FeaturesFilterGrid({
                     const Icon =
                       FEATURE_ICONS[
                         item.icon as keyof typeof FEATURE_ICONS
-                      ] ?? Sparkles;
+                      ] ?? Layers;
                     const isFlagship = itemIdx === 0;
                     const stepCode = `${chapter.numeral}.${String(itemIdx + 1).padStart(2, "0")}`;
                     const staggerDelay =

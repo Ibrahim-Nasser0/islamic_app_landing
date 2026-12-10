@@ -23,6 +23,7 @@ import {
   SANCTUARY_SECONDARY_BTN,
 } from "./GeometricMotifs";
 import { useLandingState } from "./LandingStateProvider";
+import { CountUpMetric, ScrollReveal } from "./MotionSanctuary";
 
 const QrCodeBox = dynamic(
   () => import("./QrCodeBox").then((m) => m.QrCodeBox),
@@ -118,26 +119,30 @@ export function DownloadSection({
       id="download"
       className="sanctuary-container sanctuary-section-y scroll-mt-24"
     >
-      <div className="relative grid items-start gap-8 overflow-hidden rounded-[32px] border border-[var(--sanctuary-gold)]/40 bg-[var(--sanctuary-surface)] p-7 shadow-sm sm:p-10 lg:grid-cols-12">
-        <ManuscriptCorners />
+      <ScrollReveal>
+        <div className="relative grid items-start gap-8 overflow-hidden rounded-2xl border border-[var(--sanctuary-gold)]/45 bg-[var(--sanctuary-surface)] p-7 shadow-[0_14px_40px_rgba(0,0,0,0.3)] sm:p-10 lg:grid-cols-12">
+          <ManuscriptCorners />
 
-        <div className="lg:col-span-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/30 bg-[var(--sanctuary-paper)] px-3.5 py-1 text-xs font-semibold text-[#E5C67E]">
-              <RubElHizbMark className="h-3 w-3" />
-              <span>
-                {t.badge} • {release.version}
-              </span>
-            </span>
-            {downloadCount > 0 && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/30 bg-[#0C1713] px-3 py-1 text-xs font-bold text-[#E5C67E]">
-                <Download className="h-3 w-3 text-[#D8B467]" />
+          <div className="lg:col-span-8">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/30 bg-[var(--sanctuary-paper)] px-3.5 py-1 text-xs font-semibold text-[#E5C67E]">
+                <RubElHizbMark className="h-3 w-3" />
                 <span>
-                  {downloadCount.toLocaleString(isAr ? "ar-EG" : "en-US")}{" "}
-                  {t.downloadsLabel}
+                  {t.badge} • {release.version}
                 </span>
               </span>
-            )}
+              {downloadCount > 0 && (
+                <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/30 bg-[#0C1713] px-3 py-1 text-xs font-bold text-[#E5C67E]">
+                  <Download className="h-3 w-3 text-[#D8B467]" />
+                  <span>
+                    <CountUpMetric
+                      value={downloadCount.toLocaleString(isAr ? "ar-EG" : "en-US")}
+                      className="tabular-nums"
+                    />{" "}
+                    {t.downloadsLabel}
+                  </span>
+                </span>
+              )}
             {activeVariant && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/35 bg-[#132922] px-3 py-1 text-xs font-semibold text-[#F5DFA4]">
                 <Cpu className="h-3 w-3 text-[#D8B467]" />
@@ -323,8 +328,8 @@ export function DownloadSection({
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-[var(--sanctuary-border)] bg-[var(--sanctuary-paper)] p-6 text-center lg:col-span-4">
-          <div className="rounded-2xl border border-[#D8B467]/30 bg-white p-3.5 shadow-xs">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-[#D8B467]/25 bg-[var(--sanctuary-paper)] p-6 text-center lg:col-span-4">
+          <div className="rounded-xl border border-[#D8B467]/35 bg-white p-3.5 shadow-xs">
             <QrCodeBox value={qrUrl} size={150} />
           </div>
           <p className="mt-4 text-xs font-bold text-[var(--sanctuary-ink)]">
@@ -336,7 +341,8 @@ export function DownloadSection({
             </span>
           </p>
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -25,6 +25,7 @@ import {
   SANCTUARY_PRIMARY_CTA,
   SectionSanctuaryHeader,
 } from "./GeometricMotifs";
+import { ParallaxWatermark, ScrollReveal } from "./MotionSanctuary";
 
 type SkyKey = "fajr" | "dhuhr" | "maghrib" | "isha";
 
@@ -148,20 +149,28 @@ export function InteractiveLockscreenShowcase({
       id="lockscreen"
       className={`sanctuary-section-y scroll-mt-24 relative overflow-hidden bg-gradient-to-b ${SKY_GRADIENTS[sky]} text-white transition-colors duration-500`}
     >
-      <OctagramPatternOverlay />
+      <ParallaxWatermark
+        speed={0.06}
+        className="pointer-events-none absolute inset-0"
+      >
+        <OctagramPatternOverlay />
+      </ParallaxWatermark>
 
       <div className="sanctuary-container relative">
-        <SectionSanctuaryHeader
-          centered
-          onSky
-          eyebrow={t.eyebrow}
-          title={t.title}
-          subtitle={t.subtitle}
-        />
+        <ScrollReveal>
+          <SectionSanctuaryHeader
+            centered
+            onSky
+            eyebrow={t.eyebrow}
+            title={t.title}
+            subtitle={t.subtitle}
+          />
+        </ScrollReveal>
 
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <div className="inline-flex rounded-2xl border border-[#E0B866]/35 bg-[#07130F]/65 p-1">
+        <ScrollReveal delayMs={60}>
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <div className="inline-flex rounded-xl border border-[#E0B866]/35 bg-[#07130F]/75 p-1">
               <button
                 type="button"
                 onClick={() => setMode("adhan")}
@@ -207,13 +216,13 @@ export function InteractiveLockscreenShowcase({
             </div>
 
             {mode === "adhan" && (
-              <div className="inline-flex rounded-2xl border border-[#E0B866]/20 bg-[#07130F]/55 p-1">
+              <div className="inline-flex rounded-xl border border-[#E0B866]/25 bg-[#07130F]/70 p-1">
                 {(["fajr", "dhuhr", "maghrib", "isha"] as const).map((k) => (
                   <button
                     key={k}
                     type="button"
                     onClick={() => setSky(k)}
-                    className={`min-h-11 rounded-xl px-3.5 py-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-10 ${
+                    className={`min-h-11 rounded-lg px-3.5 py-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-10 ${
                       sky === k
                         ? "bg-white/15 text-[#E0B866]"
                         : "text-white/75 hover:text-white"
@@ -225,10 +234,12 @@ export function InteractiveLockscreenShowcase({
               </div>
             )}
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
 
-        <div className="relative mx-auto mt-10 max-w-xl overflow-hidden rounded-[32px] border border-[#E0B866]/35 bg-black/25 p-6 backdrop-blur-md sm:p-8">
-          <ManuscriptCorners color="rgba(224, 184, 102, 0.4)" />
+        <ScrollReveal delayMs={100}>
+          <div className="relative mx-auto mt-10 max-w-xl overflow-hidden rounded-2xl border border-[#E0B866]/45 bg-[#060F0D]/92 p-6 shadow-[0_18px_48px_rgba(0,0,0,0.45)] sm:p-8">
+            <ManuscriptCorners color="rgba(224, 184, 102, 0.45)" />
           {mode === "adhan" && (
             <div className="flex flex-col items-center text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E0B866]/35 bg-white/10 px-4 py-1.5 text-xs font-semibold text-[#FBF7EE]">
@@ -518,7 +529,8 @@ export function InteractiveLockscreenShowcase({
               </div>
             </div>
           )}
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

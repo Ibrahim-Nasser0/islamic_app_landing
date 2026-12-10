@@ -21,6 +21,7 @@ import {
 } from "./GeometricMotifs";
 import { HeroInteractivePhone } from "./HeroInteractivePhone";
 import { useLandingState } from "./LandingStateProvider";
+import { ParallaxWatermark } from "./MotionSanctuary";
 
 const QrCodeBox = dynamic(
   () => import("./QrCodeBox").then((m) => m.QrCodeBox),
@@ -81,20 +82,28 @@ export function HeroSection({
         <OctagramPatternOverlay />
       </div>
 
-      {/* Subtle zenith ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-96 w-[640px] -translate-x-1/2 rounded-full bg-[#1B5E4F]/20 blur-3xl"
-      />
+      {/* Subtle zenith ambient glow with light scroll parallax */}
+      <ParallaxWatermark
+        speed={0.08}
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2"
+      >
+        <div
+          aria-hidden="true"
+          className="h-96 w-[640px] rounded-full bg-[#1B5E4F]/20 blur-3xl"
+        />
+      </ParallaxWatermark>
 
       <div className="sanctuary-container relative grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
         <div className="lg:col-span-7">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D8B467]/35 bg-[#0D1915] px-3.5 py-1.5 text-[11px] font-semibold text-[#E0B866] sm:text-xs">
+          <div
+            style={{ animationDelay: "30ms" }}
+            className="animate-sanctuary-rise mb-4 inline-flex items-center gap-2 rounded-sm border border-[#D8B467]/35 bg-[#0D1915] px-3.5 py-1.5 text-[11px] font-semibold text-[#E0B866] sm:text-xs"
+          >
             <RubElHizbMark className="h-3.5 w-3.5 text-[#E0B866]" />
             <span>{t.waqfBadge}</span>
           </div>
 
-          <div className="relative mb-5 rounded-2xl border border-[#D8B467]/30 bg-[#0D1915]/90 px-4 py-3.5 backdrop-blur-xs sm:px-6 sm:py-4">
+          <div className="relative mb-5 rounded-xl border border-[#D8B467]/35 bg-[#0A1511]/95 px-4 py-3.5 sm:px-6 sm:py-4">
             <ManuscriptCorners />
             <p
               dir="rtl"
@@ -115,7 +124,10 @@ export function HeroSection({
             {t.subtitle}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div
+            style={{ animationDelay: "120ms" }}
+            className="animate-sanctuary-rise mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3"
+          >
             <a
               href={trackedDownloadHref}
               target="_blank"

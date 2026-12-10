@@ -6,6 +6,7 @@ import {
   Calendar,
   Check,
   ChevronDown,
+  CircleDot,
   CloudSun,
   Compass,
   HandHeart,
@@ -14,7 +15,6 @@ import {
   MapPin,
   ScrollText,
   Settings,
-  Sparkles,
   Sun,
   Sunrise,
 } from "lucide-react";
@@ -49,7 +49,7 @@ export function HeroHomeScreenMockup({
     { id: "qibla", label: m.quickQibla, icon: Compass },
     { id: "mosques", label: m.quickMosques, icon: MapPin },
     { id: "log", label: m.quickLog, icon: ScrollText },
-    { id: "tasbeeh", label: m.quickTasbeeh, icon: Sparkles },
+    { id: "tasbeeh", label: m.quickTasbeeh, icon: CircleDot },
   ];
 
   return (

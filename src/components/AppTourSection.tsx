@@ -21,6 +21,7 @@ import {
   RubElHizbMark,
   SectionSanctuaryHeader,
 } from "./GeometricMotifs";
+import { ScrollReveal } from "./MotionSanctuary";
 
 const TAB_ICONS = {
   quran: BookOpen,
@@ -63,15 +64,17 @@ export function AppTourSection({
       id="tour"
       className="sanctuary-container sanctuary-section-y scroll-mt-24"
     >
-      <SectionSanctuaryHeader
-        eyebrow={tour.eyebrow}
-        title={tour.title}
-        subtitle={tour.subtitle}
-      />
+      <ScrollReveal>
+        <SectionSanctuaryHeader
+          eyebrow={tour.eyebrow}
+          title={tour.title}
+          subtitle={tour.subtitle}
+        />
+      </ScrollReveal>
 
       <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
-        <div className="space-y-2.5 lg:col-span-5">
-          {tour.tabs.map((tab) => {
+        <ScrollReveal className="space-y-2.5 lg:col-span-5">
+          {tour.tabs.map((tab, idx) => {
             const Icon =
               TAB_ICONS[tab.id as keyof typeof TAB_ICONS] ?? BookOpen;
             const selected = tab.id === activeTab.id;
@@ -80,10 +83,10 @@ export function AppTourSection({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveId(tab.id)}
-                className={`flex w-full items-start gap-3.5 rounded-2xl border p-3.5 text-start transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
+                className={`flex w-full items-start gap-3.5 rounded-xl border p-3.5 text-start transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
                   selected
-                    ? "border-[#D8B467]/60 bg-[#11211B] shadow-sm"
-                    : "border-[var(--sanctuary-border)] bg-[#0D1915]/60 hover:bg-[#0D1915]"
+                    ? "border-[#D8B467]/65 bg-[#11211B] shadow-sm"
+                    : "border-[var(--sanctuary-border)] bg-[#0D1915]/70 hover:border-[#D8B467]/35 hover:bg-[#0D1915]"
                 }`}
               >
                 <OctagonalIconFrame active={selected}>
@@ -91,10 +94,13 @@ export function AppTourSection({
                 </OctagonalIconFrame>
                 <div className="flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-[#F2EFE9] sm:text-base">
-                      {tab.title}
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#F2EFE9] sm:text-base">
+                      <span className="font-latin text-[11px] font-bold text-[#D8B467]/80">
+                        0{idx + 1}
+                      </span>
+                      <span>{tab.title}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#D8B467]/20 bg-[#07100D] px-2.5 py-0.5 text-[10px] font-semibold text-[#D8B467]">
+                    <span className="inline-flex items-center gap-1 rounded-sm border border-[#D8B467]/25 bg-[#07100D] px-2.5 py-0.5 text-[10px] font-semibold text-[#D8B467]">
                       {selected && <RubElHizbMark className="h-2.5 w-2.5" />}
                       <span>{tab.badge}</span>
                     </span>
@@ -108,9 +114,13 @@ export function AppTourSection({
               </button>
             );
           })}
-        </div>
+        </ScrollReveal>
 
-        <div className="relative overflow-hidden rounded-[32px] border border-[#D8B467]/30 bg-[#0D1915] p-6 shadow-sm sm:p-8 lg:col-span-7">
+        <ScrollReveal
+          variant="side"
+          delayMs={80}
+          className="relative overflow-hidden rounded-2xl border border-[#D8B467]/35 bg-[#0D1915] p-6 shadow-[0_14px_38px_rgba(0,0,0,0.3)] sm:p-8 lg:col-span-7"
+        >
           <ManuscriptCorners />
 
           <div className="grid items-center gap-6 sm:grid-cols-12">
@@ -165,7 +175,7 @@ export function AppTourSection({
               )}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

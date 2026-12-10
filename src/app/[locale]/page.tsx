@@ -11,6 +11,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { InteractiveLockscreenShowcase } from "@/components/InteractiveLockscreenShowcase";
 import { JsonLd } from "@/components/JsonLd";
 import { LandingStateProvider } from "@/components/LandingStateProvider";
+import { ScrollProgressThread } from "@/components/MotionSanctuary";
 import { NativeReliabilitySection } from "@/components/NativeReliabilitySection";
 import { ReleasesTimelineSection } from "@/components/ReleasesTimelineSection";
 import { SectionScrollRail } from "@/components/SectionScrollRail";
@@ -85,6 +86,7 @@ export default async function LocalizedHomePage({
     >
       <JsonLd data={jsonLd} />
       <div className="min-h-screen">
+        <ScrollProgressThread locale={locale} />
         <SiteNoticeBanner
           notice={dynamicData.activeNotice}
           locale={locale}

@@ -5,7 +5,6 @@ import {
   Check,
   Compass,
   Moon,
-  Sparkles,
   Volume2,
 } from "lucide-react";
 import { CityPrayerPreview, QUICK_CITIES } from "@/data/islamic-data";
@@ -166,7 +165,7 @@ export function AppTourArtboards({
         <div className="mt-4 space-y-2.5">
           <div className="flex items-center justify-between rounded-xl border border-[#D8B467]/30 bg-black/25 px-3.5 py-2.5 text-xs">
             <span className="inline-flex items-center gap-2 text-[#F5DFA4]">
-              <Sparkles className="h-3.5 w-3.5 text-[#E0B866]" />
+              <RubElHizbMark className="h-3.5 w-3.5 text-[#E0B866]" />
               <span>{tour.seasonsDemo.hijriAdjust}</span>
             </span>
             <span className="font-latin font-bold text-[#E0B866]">±4d</span>

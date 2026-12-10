@@ -25,6 +25,7 @@ import {
   SectionSanctuaryHeader,
 } from "./GeometricMotifs";
 import { useLandingState } from "./LandingStateProvider";
+import { ScrollReveal } from "./MotionSanctuary";
 
 interface ReleasesTimelineSectionProps {
   locale: Locale;
@@ -102,18 +103,20 @@ export function ReleasesTimelineSection({
       id="timeline"
       className="scroll-mt-28 mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24"
     >
-      <SectionSanctuaryHeader
-        centered
-        eyebrow={t.eyebrow}
-        title={t.title}
-        subtitle={t.subtitle}
-      />
+      <ScrollReveal>
+        <SectionSanctuaryHeader
+          centered
+          eyebrow={t.eyebrow}
+          title={t.title}
+          subtitle={t.subtitle}
+        />
+      </ScrollReveal>
 
       <div className="relative mt-12">
         {/* Vertical Gold Timeline Spine */}
         <div
           aria-hidden="true"
-          className="absolute top-2 bottom-2 start-4 w-px bg-gradient-to-b from-[#D8B467]/60 via-[#D8B467]/25 to-transparent sm:start-6"
+          className="absolute top-2 bottom-2 start-4 w-px bg-gradient-to-b from-[#D8B467]/65 via-[#D8B467]/30 to-transparent sm:start-6"
         />
 
         <div className="space-y-7">
@@ -147,30 +150,35 @@ export function ReleasesTimelineSection({
               : null;
 
             return (
-              <article key={item.id} className="relative ps-11 sm:ps-16">
-                {/* Timeline Node */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute start-0.5 top-6 flex h-7 w-7 items-center justify-center rounded-full border sm:start-2.5 ${
-                    isLatest
-                      ? "border-[#D8B467] bg-[#163C31] shadow-[0_0_16px_rgba(216,180,103,0.35)]"
-                      : "border-[#D8B467]/40 bg-[#0D1915]"
-                  }`}
-                >
-                  <RubElHizbMark
-                    className={`h-3.5 w-3.5 ${
-                      isLatest ? "text-[#F2D184]" : "text-[#D8B467]/75"
+              <ScrollReveal
+                key={item.id}
+                variant="side"
+                delayMs={Math.min(idx * 90, 270)}
+              >
+                <article className="relative ps-11 sm:ps-16">
+                  {/* Timeline Node */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute start-0.5 top-6 flex h-7 w-7 items-center justify-center rounded-full border sm:start-2.5 ${
+                      isLatest
+                        ? "border-[#D8B467] bg-[#163C31] shadow-[0_0_16px_rgba(216,180,103,0.35)]"
+                        : "border-[#D8B467]/40 bg-[#0D1915]"
                     }`}
-                  />
-                </span>
+                  >
+                    <RubElHizbMark
+                      className={`h-3.5 w-3.5 ${
+                        isLatest ? "text-[#F2D184]" : "text-[#D8B467]/75"
+                      }`}
+                    />
+                  </span>
 
-                <div
-                  className={`relative overflow-hidden rounded-[26px] border p-5 shadow-sm transition-colors sm:p-7 ${
-                    isLatest
-                      ? "border-[#D8B467]/45 bg-gradient-to-br from-[#0F211B] via-[#0D1915] to-[#091310]"
-                      : "border-[var(--sanctuary-border)] bg-[#0D1915]/95 hover:border-[#D8B467]/30"
-                  }`}
-                >
+                  <div
+                    className={`relative overflow-hidden rounded-2xl border p-5 shadow-sm transition-colors sm:p-7 ${
+                      isLatest
+                        ? "border-[#D8B467]/45 bg-gradient-to-br from-[#0F211B] via-[#0D1915] to-[#091310]"
+                        : "border-[var(--sanctuary-border)] bg-[#0D1915]/95 hover:border-[#D8B467]/35"
+                    }`}
+                  >
                   {isLatest && <ManuscriptCorners />}
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -260,7 +268,8 @@ export function ReleasesTimelineSection({
                     </div>
                   )}
                 </div>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>

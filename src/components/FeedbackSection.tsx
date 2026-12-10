@@ -16,6 +16,7 @@ import {
   SANCTUARY_SECONDARY_BTN,
   SectionSanctuaryHeader,
 } from "./GeometricMotifs";
+import { ScrollReveal } from "./MotionSanctuary";
 
 type SubmitState =
   | { status: "idle" }
@@ -114,15 +115,18 @@ export function FeedbackSection({
       id="feedback"
       className="scroll-mt-28 mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24"
     >
-      <SectionSanctuaryHeader
-        centered
-        eyebrow={t.eyebrow}
-        title={t.title}
-        subtitle={t.subtitle}
-      />
+      <ScrollReveal>
+        <SectionSanctuaryHeader
+          centered
+          eyebrow={t.eyebrow}
+          title={t.title}
+          subtitle={t.subtitle}
+        />
+      </ScrollReveal>
 
-      <div className="relative mt-10 overflow-hidden rounded-[32px] border border-[#D8B467]/30 bg-[#0D1915] p-6 shadow-lg sm:p-9">
-        <ManuscriptCorners />
+      <ScrollReveal delayMs={80}>
+        <div className="relative mt-10 overflow-hidden rounded-2xl border border-[#D8B467]/35 bg-[#0D1915] p-6 shadow-[0_14px_38px_rgba(0,0,0,0.3)] sm:p-9">
+          <ManuscriptCorners />
 
         {submitState.status === "success" ? (
           <div className="flex flex-col items-center py-6 text-center">
@@ -167,6 +171,7 @@ export function FeedbackSection({
               type="text"
               tabIndex={-1}
               autoComplete="off"
+              aria-label="Leave blank"
               value={website}
               onChange={(e) => setWebsite(e.target.value)}
               className="hidden"
@@ -287,7 +292,8 @@ export function FeedbackSection({
             </button>
           </form>
         )}
-      </div>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }
