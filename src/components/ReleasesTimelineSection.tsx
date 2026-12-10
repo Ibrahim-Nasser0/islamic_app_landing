@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import {
   Calendar,
   CheckCircle2,
@@ -25,7 +26,7 @@ import {
   SectionSanctuaryHeader,
 } from "./GeometricMotifs";
 import { useLandingState } from "./LandingStateProvider";
-import { ScrollReveal } from "./MotionSanctuary";
+import { ScrollProgressSpine, ScrollReveal } from "./MotionSanctuary";
 
 interface ReleasesTimelineSectionProps {
   locale: Locale;
@@ -43,20 +44,20 @@ function getHighlightBadge(
       return {
         label: labels.fix,
         icon: Wrench,
-        className: "border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#7DD3FC]",
+        className: "border-[#2A8772]/50 bg-[#112E25] text-[#8CD9C3]",
       };
     case "improvement":
       return {
         label: labels.improvement,
         icon: Zap,
-        className: "border-[#D8B467]/40 bg-[#D8B467]/12 text-[#F2D184]",
+        className: "border-[#D8B467]/40 bg-[#1B3128]/70 text-[#E5C67E]",
       };
     case "feature":
     default:
       return {
         label: labels.feature,
         icon: CheckCircle2,
-        className: "border-[#D8B467]/40 bg-[#D8B467]/10 text-[#F5DFA4]",
+        className: "border-[#D8B467]/45 bg-[#D8B467]/12 text-[#F5DFA4]",
       };
   }
 }
@@ -98,14 +99,51 @@ export function ReleasesTimelineSection({
           },
         ];
 
+  const [activeIdx, setActiveIdx] = useState(0);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    const nodes = itemRefs.current.filter(
+      (n): n is HTMLElement => n !== null
+    );
+    if (nodes.length <= 1) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort(
+            (a, b) =>
+              Math.abs(a.boundingClientRect.top - window.innerHeight * 0.4) -
+              Math.abs(b.boundingClientRect.top - window.innerHeight * 0.4)
+          );
+        if (visible.length > 0) {
+          const idxStr = visible[0].target.getAttribute("data-release-idx");
+          if (idxStr !== null) {
+            const parsed = Number.parseInt(idxStr, 10);
+            if (!Number.isNaN(parsed)) {
+              setActiveIdx(parsed);
+            }
+          }
+        }
+      },
+      {
+        rootMargin: "-20% 0px -45% 0px",
+        threshold: [0.15, 0.45],
+      }
+    );
+
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
+  }, [items.length]);
+
   return (
     <section
       id="timeline"
-      className="scroll-mt-28 mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24"
+      className="sanctuary-container sanctuary-section-y scroll-mt-24"
     >
       <ScrollReveal>
         <SectionSanctuaryHeader
-          centered
           eyebrow={t.eyebrow}
           title={t.title}
           subtitle={t.subtitle}
@@ -113,13 +151,10 @@ export function ReleasesTimelineSection({
       </ScrollReveal>
 
       <div className="relative mt-12">
-        {/* Vertical Gold Timeline Spine */}
-        <div
-          aria-hidden="true"
-          className="absolute top-2 bottom-2 start-4 w-px bg-gradient-to-b from-[#D8B467]/65 via-[#D8B467]/30 to-transparent sm:start-6"
-        />
+        {/* Scroll-Lit Vertical Gold Spine */}
+        <ScrollProgressSpine className="absolute top-5 bottom-5 start-3.5 sm:start-5" />
 
-        <div className="space-y-7">
+        <div className="space-y-8">
           {items.map((item, idx) => {
             const title = isAr
               ? item.title_ar
@@ -139,6 +174,9 @@ export function ReleasesTimelineSection({
             );
 
             const isLatest = idx === 0 || item.is_featured;
+            const isLit = idx <= activeIdx;
+            const isFocused = idx === activeIdx;
+
             const downloadHref = item.apk_url
               ? buildTrackedDownloadPath({
                   source: "timeline",
@@ -150,126 +188,158 @@ export function ReleasesTimelineSection({
               : null;
 
             return (
-              <ScrollReveal
+              <article
                 key={item.id}
-                variant="side"
-                delayMs={Math.min(idx * 90, 270)}
+                data-release-idx={idx}
+                ref={(el) => {
+                  itemRefs.current[idx] = el;
+                }}
+                className="relative ps-10 sm:ps-14"
               >
-                <article className="relative ps-11 sm:ps-16">
-                  {/* Timeline Node */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute start-0.5 top-6 flex h-7 w-7 items-center justify-center rounded-full border sm:start-2.5 ${
-                      isLatest
-                        ? "border-[#D8B467] bg-[#163C31] shadow-[0_0_16px_rgba(216,180,103,0.35)]"
-                        : "border-[#D8B467]/40 bg-[#0D1915]"
+                {/* Illuminated Octagonal/Square Spine Node */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute start-0 top-6 flex h-7 w-7 items-center justify-center rounded-sm border transition-all duration-300 sm:start-1.5 ${
+                    isFocused || isLatest
+                      ? "border-[#F5DFA4] bg-[#163C31] shadow-[0_0_18px_rgba(216,180,103,0.45)]"
+                      : isLit
+                        ? "border-[#D8B467]/65 bg-[#0F231D]"
+                        : "border-[#D8B467]/30 bg-[#07100D]"
+                  }`}
+                >
+                  <RubElHizbMark
+                    className={`h-3.5 w-3.5 transition-colors duration-300 ${
+                      isFocused || isLatest
+                        ? "text-[#F5DFA4]"
+                        : isLit
+                          ? "text-[#D8B467]"
+                          : "text-[#D8B467]/50"
                     }`}
-                  >
-                    <RubElHizbMark
-                      className={`h-3.5 w-3.5 ${
-                        isLatest ? "text-[#F2D184]" : "text-[#D8B467]/75"
-                      }`}
-                    />
-                  </span>
+                  />
+                </span>
 
+                <ScrollReveal
+                  variant="side"
+                  delayMs={Math.min(idx * 80, 240)}
+                >
                   <div
-                    className={`relative overflow-hidden rounded-2xl border p-5 shadow-sm transition-colors sm:p-7 ${
+                    className={`relative overflow-hidden rounded-2xl border transition-all duration-300 ${
                       isLatest
-                        ? "border-[#D8B467]/45 bg-gradient-to-br from-[#0F211B] via-[#0D1915] to-[#091310]"
-                        : "border-[var(--sanctuary-border)] bg-[#0D1915]/95 hover:border-[#D8B467]/35"
+                        ? "border-[#D8B467]/50 bg-gradient-to-br from-[#10251F] via-[#0B1713] to-[#08120F] shadow-[0_14px_38px_rgba(0,0,0,0.32)]"
+                        : isFocused
+                          ? "border-[#D8B467]/45 bg-[#0D1A15]"
+                          : "border-[var(--sanctuary-border)] bg-[#0A1511]/95 hover:border-[#D8B467]/35"
                     }`}
                   >
-                  {isLatest && <ManuscriptCorners />}
+                    {isLatest && (
+                      <ManuscriptCorners color="rgba(224, 184, 102, 0.45)" />
+                    )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-latin inline-flex items-center gap-1.5 rounded-xl border border-[#D8B467]/45 bg-[#132922] px-3 py-1 text-xs font-extrabold text-[#F5DFA4]">
-                        {item.version}
-                      </span>
-                      <span className="rounded-xl border border-[#D8B467]/20 bg-[#07100D] px-2.5 py-1 text-[11px] font-semibold text-[#D8B467]">
-                        {t.releaseTypes[item.release_type as ReleaseType] ??
-                          item.release_type}
-                      </span>
-                      {idx === 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-xl border border-[#D8B467]/45 bg-[#0C1713] px-2.5 py-1 text-[11px] font-bold text-[#F5DFA4]">
-                          <RubElHizbMark className="h-2.5 w-2.5 text-[#D8B467]" />
-                          <span>{t.latestBadge}</span>
-                        </span>
-                      )}
-                    </div>
+                    {/* Asymmetric 28/72 Editorial Release Spread */}
+                    <div className="grid md:grid-cols-12">
+                      {/* Version & Metadata Rail */}
+                      <div className="flex flex-col justify-between gap-4 border-b border-[#D8B467]/15 bg-[#07100D]/55 p-5 sm:p-6 md:col-span-4 md:border-e md:border-b-0">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-latin inline-flex items-center rounded-sm border border-[#D8B467]/50 bg-[#132922] px-3 py-1 text-sm font-extrabold text-[#F5DFA4] tabular-nums">
+                              {item.version}
+                            </span>
 
-                    <div className="inline-flex items-center gap-1.5 text-xs text-[#92A49B]">
-                      <Calendar className="h-3.5 w-3.5 text-[#D8B467]" />
-                      <span>{dateStr}</span>
+                            {idx === 0 && (
+                              <span className="inline-flex items-center gap-1 rounded-sm border border-[#D8B467]/45 bg-[#0C1713] px-2.5 py-1 text-[11px] font-bold text-[#F5DFA4]">
+                                <RubElHizbMark className="h-2.5 w-2.5 text-[#D8B467]" />
+                                <span>{t.latestBadge}</span>
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="mt-3 flex flex-wrap items-center gap-2">
+                            <span className="rounded-sm border border-[#D8B467]/20 bg-[#0D1915] px-2.5 py-1 text-[11px] font-semibold text-[#D8B467]">
+                              {t.releaseTypes[
+                                item.release_type as ReleaseType
+                              ] ?? item.release_type}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="inline-flex items-center gap-2 border-t border-[#D8B467]/12 pt-3 text-xs font-medium text-[#92A49B]">
+                          <Calendar className="h-3.5 w-3.5 text-[#D8B467]" />
+                          <span>{dateStr}</span>
+                        </div>
+                      </div>
+
+                      {/* Narrative & Changelog Ledger */}
+                      <div className="p-5 sm:p-7 md:col-span-8">
+                        <h3 className="font-sacred text-xl leading-snug font-bold text-[#F4EFE4] sm:text-2xl">
+                          {title}
+                        </h3>
+
+                        {summary && (
+                          <p className="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-[#A3B5AC]">
+                            {summary}
+                          </p>
+                        )}
+
+                        {highlights.length > 0 && (
+                          <ul className="mt-5 space-y-2.5 border-t border-[#D8B467]/15 pt-4">
+                            {highlights.map((h, hIdx) => {
+                              const badge = getHighlightBadge(
+                                h.type,
+                                t.highlightBadges
+                              );
+                              const BadgeIcon = badge.icon;
+                              return (
+                                <li
+                                  key={`${item.id}-h-${hIdx}`}
+                                  className="flex items-start gap-2.5 text-sm text-[#E2E8E5]"
+                                >
+                                  <span
+                                    className={`mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-sm border px-2 py-0.5 text-[10px] font-bold ${badge.className}`}
+                                  >
+                                    <BadgeIcon className="h-3 w-3" />
+                                    <span>{badge.label}</span>
+                                  </span>
+                                  <span className="leading-relaxed">
+                                    {h.text}
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+
+                        {(downloadHref || item.github_release_url) && (
+                          <div className="mt-6 flex flex-wrap gap-2.5 border-t border-[#D8B467]/12 pt-4">
+                            {downloadHref && (
+                              <a
+                                href={downloadHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={ctx?.incrementDownloadCount}
+                                className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_PRIMARY_CTA}`}
+                              >
+                                <Download className="h-3.5 w-3.5 text-[#F2D184]" />
+                                <span>{t.downloadBtn}</span>
+                              </a>
+                            )}
+                            {item.github_release_url && (
+                              <a
+                                href={item.github_release_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_SECONDARY_BTN}`}
+                              >
+                                <ExternalLink className="h-3.5 w-3.5 text-[#D8B467]" />
+                                <span>{t.githubBtn}</span>
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
-
-                  <h3 className="font-sacred mt-3.5 text-xl font-bold text-[#F4EFE4] sm:text-2xl">
-                    {title}
-                  </h3>
-
-                  {summary && (
-                    <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#9FB0A8]">
-                      {summary}
-                    </p>
-                  )}
-
-                  {highlights.length > 0 && (
-                    <ul className="mt-4 space-y-2.5 border-t border-[#D8B467]/12 pt-4">
-                      {highlights.map((h, hIdx) => {
-                        const badge = getHighlightBadge(
-                          h.type,
-                          t.highlightBadges
-                        );
-                        const BadgeIcon = badge.icon;
-                        return (
-                          <li
-                            key={`${item.id}-h-${hIdx}`}
-                            className="flex items-start gap-2.5 text-sm text-[#E2E8E5]"
-                          >
-                            <span
-                              className={`mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] font-bold ${badge.className}`}
-                            >
-                              <BadgeIcon className="h-3 w-3" />
-                              <span>{badge.label}</span>
-                            </span>
-                            <span className="leading-relaxed">{h.text}</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-
-                  {(downloadHref || item.github_release_url) && (
-                    <div className="mt-5 flex flex-wrap gap-2.5">
-                      {downloadHref && (
-                        <a
-                          href={downloadHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={ctx?.incrementDownloadCount}
-                          className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_PRIMARY_CTA}`}
-                        >
-                          <Download className="h-3.5 w-3.5 text-[#F2D184]" />
-                          <span>{t.downloadBtn}</span>
-                        </a>
-                      )}
-                      {item.github_release_url && (
-                        <a
-                          href={item.github_release_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_SECONDARY_BTN}`}
-                        >
-                          <ExternalLink className="h-3.5 w-3.5 text-[#D8B467]" />
-                          <span>{t.githubBtn}</span>
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-                </article>
-              </ScrollReveal>
+                </ScrollReveal>
+              </article>
             );
           })}
         </div>

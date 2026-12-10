@@ -8,6 +8,7 @@ import {
   Cpu,
   Download,
   ExternalLink,
+  QrCode,
   RotateCcw,
   Share2,
   ShieldCheck,
@@ -119,228 +120,276 @@ export function DownloadSection({
       id="download"
       className="sanctuary-container sanctuary-section-y scroll-mt-24"
     >
-      <ScrollReveal>
-        <div className="relative grid items-start gap-8 overflow-hidden rounded-2xl border border-[var(--sanctuary-gold)]/45 bg-[var(--sanctuary-surface)] p-7 shadow-[0_14px_40px_rgba(0,0,0,0.3)] sm:p-10 lg:grid-cols-12">
-          <ManuscriptCorners />
+      {/* Zone 1: Split Command Deck (Primary Download Vault + QR Pedestal) */}
+      <div className="grid items-stretch gap-5 lg:grid-cols-12">
+        <ScrollReveal className="lg:col-span-8">
+          <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#D8B467]/45 bg-gradient-to-br from-[#0F241E] via-[#0B1713] to-[#08120F] p-6 shadow-[0_16px_42px_rgba(0,0,0,0.34)] sm:p-9">
+            <ManuscriptCorners color="rgba(224, 184, 102, 0.48)" />
 
-          <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/30 bg-[var(--sanctuary-paper)] px-3.5 py-1 text-xs font-semibold text-[#E5C67E]">
-                <RubElHizbMark className="h-3 w-3" />
-                <span>
-                  {t.badge} • {release.version}
-                </span>
-              </span>
-              {downloadCount > 0 && (
-                <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/30 bg-[#0C1713] px-3 py-1 text-xs font-bold text-[#E5C67E]">
-                  <Download className="h-3 w-3 text-[#D8B467]" />
+            <div>
+              {/* Top Telemetry Badges */}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/35 bg-[#07100D]/85 px-3 py-1 text-xs font-semibold text-[#E5C67E]">
+                  <RubElHizbMark className="h-3 w-3 text-[#D8B467]" />
                   <span>
-                    <CountUpMetric
-                      value={downloadCount.toLocaleString(isAr ? "ar-EG" : "en-US")}
-                      className="tabular-nums"
-                    />{" "}
-                    {t.downloadsLabel}
+                    {t.badge} •{" "}
+                    <span className="font-latin">{release.version}</span>
                   </span>
                 </span>
-              )}
-            {activeVariant && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/35 bg-[#132922] px-3 py-1 text-xs font-semibold text-[#F5DFA4]">
-                <Cpu className="h-3 w-3 text-[#D8B467]" />
-                <span>
-                  {selectedArchOverride === null
-                    ? `${t.recommendedArchLabel}: `
-                    : ""}
-                  <span className="font-latin">{activeVariant.arch}</span>
-                </span>
-              </span>
-            )}
-          </div>
-          <h2 className="font-sacred mt-4 text-2xl leading-[1.35] font-bold text-[#F4EFE4] sm:text-4xl sm:leading-[1.28]">
-            {t.title}
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--sanctuary-muted)] sm:text-base">
-            {t.subtitle}
-          </p>
 
-          <div className="mt-7 flex flex-wrap gap-3.5">
-            <a
-              href={trackedDownloadHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={ctx?.incrementDownloadCount}
-              className={`inline-flex min-h-13 items-center gap-2.5 rounded-2xl px-6 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_PRIMARY_CTA}`}
-            >
-              <Download className="h-4 w-4 text-[#F2D184]" />
-              <span>{t.primaryBtn}</span>
-              {displaySizeMb && (
-                <span className="font-latin text-xs text-white/85">
-                  ({displaySizeMb} MB)
-                </span>
-              )}
-            </a>
+                {downloadCount > 0 && (
+                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/30 bg-[#07100D]/85 px-3 py-1 text-xs font-bold text-[#F5DFA4]">
+                    <Download className="h-3 w-3 text-[#2A8772]" />
+                    <span>
+                      <CountUpMetric
+                        value={downloadCount.toLocaleString(
+                          isAr ? "ar-EG" : "en-US"
+                        )}
+                        className="tabular-nums"
+                      />{" "}
+                      {t.downloadsLabel}
+                    </span>
+                  </span>
+                )}
 
-            <a
-              href={release.releasesPageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex min-h-13 items-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_SECONDARY_BTN}`}
-            >
-              <ExternalLink className="h-4 w-4 text-[var(--sanctuary-gold)]" />
-              <span>{t.allReleases}</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => void handleShareCopy()}
-              className={`inline-flex min-h-13 items-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_SECONDARY_BTN}`}
-            >
-              {sharedCopied ? (
-                <Check className="h-4 w-4 text-[#10B981]" />
-              ) : (
-                <Share2 className="h-4 w-4 text-[var(--sanctuary-gold)]" />
-              )}
-              <span>{sharedCopied ? t.shareCopied : t.shareBtn}</span>
-            </button>
-          </div>
-
-          {release.variants.length > 1 && (
-            <div className="mt-6 rounded-2xl border border-[#D8B467]/25 bg-[var(--sanctuary-paper)]/85 p-4 sm:p-5">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="text-xs font-bold text-[#F4EFE4]">
-                    {t.selectArchTitle}
-                  </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-[#92A49B]">
-                    {detectionStatusBanner}
-                  </p>
-                </div>
-                {selectedArchOverride !== null && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedArchOverride(null)}
-                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border border-[#D8B467]/35 bg-[#0D1915] px-3 py-1.5 text-[11px] font-semibold text-[#E5C67E] transition-colors hover:border-[#D8B467]/60 hover:text-[#F6E2A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    <span>{t.resetAutoBtn}</span>
-                  </button>
+                {activeVariant && (
+                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#2A8772]/45 bg-[#10261F] px-3 py-1 text-xs font-semibold text-[#F5DFA4]">
+                    <Cpu className="h-3 w-3 text-[#D8B467]" />
+                    <span>
+                      {selectedArchOverride === null
+                        ? `${t.recommendedArchLabel}: `
+                        : ""}
+                      <span className="font-latin">{activeVariant.arch}</span>
+                    </span>
+                  </span>
                 )}
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                {release.variants.map((variant) => {
-                  const isSelected = activeVariant?.arch === variant.arch;
-                  const archInfo = t.archLabels[variant.arch];
-                  return (
-                    <button
-                      key={variant.arch}
-                      type="button"
-                      onClick={() => setSelectedArchOverride(variant.arch)}
-                      className={`flex flex-col justify-between rounded-2xl border p-3.5 text-start transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
-                        isSelected
-                          ? "border-[#D8B467]/70 bg-gradient-to-br from-[#173D32] to-[#0D1D18] shadow-sm"
-                          : "border-[var(--sanctuary-border)] bg-[#07100D]/90 hover:border-[#D8B467]/40"
-                      }`}
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-[#F4EFE4]">
-                            {archInfo.label}
-                          </span>
-                          <span
-                            className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
-                              isSelected
-                                ? "border-[#D8B467]/55 bg-[#D8B467]/15 text-[#F5DFA4]"
-                                : "border-[#D8B467]/25 bg-[#10201A] text-[#D8B467]"
-                            }`}
-                          >
-                            {isSelected ? t.selectedBadge : archInfo.badge}
-                          </span>
-                        </div>
+              <h2 className="font-sacred mt-5 text-2xl leading-[1.32] font-bold text-[#F4EFE4] sm:text-4xl sm:leading-[1.24]">
+                {t.title}
+              </h2>
 
-                        <div className="mt-1.5 flex items-center gap-2 font-latin text-[11px] text-[#E5C67E]">
-                          <span className="rounded bg-black/30 px-1.5 py-0.5 font-semibold">
-                            {variant.arch}
-                          </span>
-                          {variant.sizeMb && (
-                            <span className="text-[#92A49B]">
-                              • {variant.sizeMb} MB
-                            </span>
-                          )}
-                        </div>
-
-                        <p className="mt-2 text-[11px] leading-relaxed text-[#A8B8B0]">
-                          {archInfo.audience}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9DB0A7] sm:text-base">
+                {t.subtitle}
+              </p>
             </div>
-          )}
 
-          <div className="mt-4 rounded-2xl border border-[#D8B467]/25 bg-[#07100D]/80 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#F5DFA4]">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#2A8772]" />
-                <span>{t.integrityTitle}</span>
-              </div>
+            {/* Action Command Strip */}
+            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#D8B467]/15 pt-6">
               <a
-                href={release.checksumsFileUrl}
+                href={trackedDownloadHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#D8B467] underline-offset-4 hover:underline"
+                onClick={ctx?.incrementDownloadCount}
+                className={`inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:w-auto ${SANCTUARY_PRIMARY_CTA}`}
               >
-                <span>{t.integrityChecksumsLink}</span>
-                <ExternalLink className="h-3 w-3" />
+                <Download className="h-4 w-4 text-[#F2D184]" />
+                <span>{t.primaryBtn}</span>
+                {displaySizeMb && (
+                  <span className="font-latin rounded-sm bg-black/25 px-2 py-0.5 text-xs font-semibold text-[#FBF7ED]">
+                    {displaySizeMb} MB
+                  </span>
+                )}
               </a>
+
+              <a
+                href={release.releasesPageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex min-h-13 flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:flex-none ${SANCTUARY_SECONDARY_BTN}`}
+              >
+                <ExternalLink className="h-4 w-4 text-[var(--sanctuary-gold)]" />
+                <span>{t.allReleases}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => void handleShareCopy()}
+                className={`inline-flex min-h-13 flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:flex-none ${SANCTUARY_SECONDARY_BTN}`}
+              >
+                {sharedCopied ? (
+                  <Check className="h-4 w-4 text-[#10B981]" />
+                ) : (
+                  <Share2 className="h-4 w-4 text-[var(--sanctuary-gold)]" />
+                )}
+                <span>{sharedCopied ? t.shareCopied : t.shareBtn}</span>
+              </button>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        {/* QR Vault Pedestal */}
+        <ScrollReveal variant="side" delayMs={70} className="lg:col-span-4">
+          <div className="relative flex h-full flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#D8B467]/30 bg-[#0A1511] p-6 text-center shadow-[0_14px_36px_rgba(0,0,0,0.28)] sm:p-7">
+            <ManuscriptCorners color="rgba(216, 180, 103, 0.35)" />
+
+            <div className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/25 bg-[#07100D] px-3 py-1 text-[11px] font-bold text-[#E5C67E]">
+              <QrCode className="h-3.5 w-3.5 text-[#D8B467]" />
+              <span>{t.qrLabel}</span>
             </div>
 
-            {displaySha256 ? (
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D8B467]/20 bg-[#0D1915] px-3 py-2">
-                <code className="font-latin text-[11px] break-all text-[#D7E0DC]">
-                  {displaySha256}
-                </code>
+            <div className="my-5 rounded-xl border border-[#D8B467]/45 bg-white p-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+              <QrCodeBox value={qrUrl} size={156} />
+            </div>
+
+            <div className="w-full border-t border-[#D8B467]/15 pt-3.5">
+              <p className="font-latin truncate text-[11px] font-medium text-[#A9BBB2]">
+                {displayFileName ?? t.directDownloadFallback}
+              </p>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+
+      {/* Zone 2: Ruled CPU Architecture Selector Matrix */}
+      {release.variants.length > 1 && (
+        <ScrollReveal delayMs={90} className="mt-5">
+          <div className="rounded-2xl border border-[#D8B467]/25 bg-[#0A1410] p-5 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8B467]/15 pb-4">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[#D8B467]/30 bg-[#07100D] text-[#D8B467]">
+                  <Cpu className="h-4 w-4" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-bold text-[#F4EFE4]">
+                    {t.selectArchTitle}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#92A49B]">
+                    {detectionStatusBanner}
+                  </p>
+                </div>
+              </div>
+
+              {selectedArchOverride !== null && (
                 <button
                   type="button"
-                  onClick={() => void handleCopySha256()}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#D8B467]/35 bg-[#12231D] px-2.5 py-1 text-[11px] font-semibold text-[#F5DFA4] transition-colors hover:border-[#D8B467]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
+                  onClick={() => setSelectedArchOverride(null)}
+                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-sm border border-[#D8B467]/40 bg-[#0D1915] px-3.5 py-1.5 text-xs font-semibold text-[#E5C67E] transition-colors hover:border-[#D8B467]/70 hover:text-[#F6E2A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
                 >
-                  {shaCopied ? (
-                    <Check className="h-3 w-3 text-[#10B981]" />
-                  ) : (
-                    <Copy className="h-3 w-3 text-[#D8B467]" />
-                  )}
-                  <span>
-                    {shaCopied ? t.integrityCopiedBtn : t.integrityCopyBtn}
-                  </span>
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>{t.resetAutoBtn}</span>
                 </button>
-              </div>
-            ) : (
-              <p className="mt-2 text-[11px] text-[#92A49B]">
-                {t.integrityPendingHint}
-              </p>
-            )}
+              )}
+            </div>
 
-            <p className="mt-2 text-[11px] leading-relaxed text-[#92A49B]">
-              {t.integrityVerifyHint}
+            <div
+              className={`mt-5 grid gap-3 sm:grid-cols-2 ${
+                release.variants.length >= 4 ? "lg:grid-cols-4" : ""
+              }`}
+            >
+              {release.variants.map((variant) => {
+                const isSelected = activeVariant?.arch === variant.arch;
+                const archInfo = t.archLabels[variant.arch];
+                return (
+                  <button
+                    key={variant.arch}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedArchOverride(variant.arch)}
+                    className={`relative flex h-full flex-col justify-between overflow-hidden rounded-xl border p-4 text-start transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
+                      isSelected
+                        ? "border-[#D8B467]/70 bg-gradient-to-b from-[#143329] to-[#0C1C17] shadow-[0_8px_24px_rgba(0,0,0,0.28)]"
+                        : "border-[var(--sanctuary-border)] bg-[#07100D]/90 hover:border-[#D8B467]/40 hover:bg-[#0D1915]"
+                    }`}
+                  >
+                    {/* Top Highlight Rule for Active Build */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 top-0 h-[2px] transition-opacity ${
+                        isSelected
+                          ? "bg-gradient-to-r from-[#2A8772] via-[#E0B866] to-[#2A8772] opacity-100"
+                          : "opacity-0"
+                      }`}
+                    />
+
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-xs font-bold leading-snug text-[#F4EFE4]">
+                          {archInfo.label}
+                        </span>
+                        <span
+                          className={`shrink-0 rounded-sm border px-2 py-0.5 text-[10px] font-bold ${
+                            isSelected
+                              ? "border-[#D8B467]/60 bg-[#D8B467]/15 text-[#F5DFA4]"
+                              : "border-[#D8B467]/20 bg-[#10201A] text-[#D8B467]"
+                          }`}
+                        >
+                          {isSelected ? t.selectedBadge : archInfo.badge}
+                        </span>
+                      </div>
+
+                      <div className="mt-2.5 flex items-center gap-2 font-latin text-[11px]">
+                        <span className="rounded-sm border border-[#D8B467]/25 bg-black/35 px-2 py-0.5 font-semibold text-[#E5C67E]">
+                          {variant.arch}
+                        </span>
+                        {variant.sizeMb && (
+                          <span className="font-semibold text-[#A3B5AC] tabular-nums">
+                            {variant.sizeMb} MB
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="mt-3 border-t border-[#D8B467]/12 pt-2.5 text-[11px] leading-relaxed text-[#9DB0A7]">
+                        {archInfo.audience}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </ScrollReveal>
+      )}
+
+      {/* Zone 3: Dedicated Cryptographic Integrity Ribbon (SHA-256) */}
+      <ScrollReveal delayMs={130} className="mt-5">
+        <div className="rounded-xl border border-[#D8B467]/25 bg-[#08120F] p-4 sm:px-6 sm:py-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#F5DFA4]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#2A8772]" />
+              <span>{t.integrityTitle}</span>
+            </div>
+
+            <a
+              href={release.checksumsFileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D8B467] underline-offset-4 transition-colors hover:text-[#F5DFA4] hover:underline"
+            >
+              <span>{t.integrityChecksumsLink}</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          {displaySha256 ? (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#D8B467]/20 bg-[#0D1915] px-3.5 py-2.5">
+              <code className="font-latin text-xs break-all text-[#D7E0DC] select-all">
+                {displaySha256}
+              </code>
+              <button
+                type="button"
+                onClick={() => void handleCopySha256()}
+                className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-sm border border-[#D8B467]/35 bg-[#12231D] px-3 py-1.5 text-xs font-semibold text-[#F5DFA4] transition-colors hover:border-[#D8B467]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
+              >
+                {shaCopied ? (
+                  <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5 text-[#D8B467]" />
+                )}
+                <span>
+                  {shaCopied ? t.integrityCopiedBtn : t.integrityCopyBtn}
+                </span>
+              </button>
+            </div>
+          ) : (
+            <p className="mt-2.5 text-xs text-[#92A49B]">
+              {t.integrityPendingHint}
             </p>
-          </div>
-        </div>
+          )}
 
-        <div className="flex flex-col items-center justify-center rounded-xl border border-[#D8B467]/25 bg-[var(--sanctuary-paper)] p-6 text-center lg:col-span-4">
-          <div className="rounded-xl border border-[#D8B467]/35 bg-white p-3.5 shadow-xs">
-            <QrCodeBox value={qrUrl} size={150} />
-          </div>
-          <p className="mt-4 text-xs font-bold text-[var(--sanctuary-ink)]">
-            {t.qrLabel}
+          <p className="mt-2.5 text-[11px] leading-relaxed text-[#92A49B]">
+            {t.integrityVerifyHint}
           </p>
-          <p className="mt-1 text-[11px] text-[var(--sanctuary-muted)]">
-            <span className="font-latin">
-              {displayFileName ?? t.directDownloadFallback}
-            </span>
-          </p>
-        </div>
         </div>
       </ScrollReveal>
     </section>

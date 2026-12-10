@@ -265,3 +265,92 @@ export function CountUpMetric({
     </span>
   );
 }
+
+/**
+ * Vertical gold spine that illuminates progressively as the user scrolls down a section.
+ * Uses direct GPU `scaleY` and `translate3d` mutations inside `requestAnimationFrame`
+ * so scrolling triggers zero React re-renders.
+ */
+export function ScrollProgressSpine({
+  className = "",
+  triggerRatio = 0.62,
+}: {
+  className?: string;
+  triggerRatio?: number;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
+  const tipRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const fill = fillRef.current;
+    const tip = tipRef.current;
+    if (!track || !fill) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      fill.style.transform = "scaleY(1)";
+      if (tip) tip.style.opacity = "0";
+      return;
+    }
+
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const rect = track.getBoundingClientRect();
+      if (rect.height <= 0) return;
+      const vh = window.innerHeight;
+      const triggerY = vh * triggerRatio;
+      const raw = (triggerY - rect.top) / rect.height;
+      const progress = Math.min(1, Math.max(0, raw));
+
+      fill.style.transform = `scaleY(${progress.toFixed(4)})`;
+      if (tip) {
+        const yPx = progress * rect.height;
+        tip.style.transform = `translate3d(-50%, ${yPx.toFixed(1)}px, 0)`;
+        tip.style.opacity = progress > 0.015 && progress < 0.995 ? "1" : "0";
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [triggerRatio]);
+
+  return (
+    <div
+      ref={trackRef}
+      aria-hidden="true"
+      className={`pointer-events-none w-px bg-[#D8B467]/18 ${className}`}
+    >
+      <div
+        ref={fillRef}
+        className="h-full w-full origin-top bg-gradient-to-b from-[#2A8772] via-[#D8B467] to-[#F5DFA4]"
+        style={{
+          transform: "scaleY(0.12)",
+          willChange: "transform",
+        }}
+      />
+      <span
+        ref={tipRef}
+        className="absolute top-0 left-1/2 h-2.5 w-2.5 rounded-full border border-[#F5DFA4] bg-[#D8B467] shadow-[0_0_12px_rgba(216,180,103,0.85)] transition-opacity duration-200"
+        style={{
+          opacity: 0,
+          transform: "translate3d(-50%, 0px, 0)",
+          willChange: "transform, opacity",
+        }}
+      />
+    </div>
+  );
+}

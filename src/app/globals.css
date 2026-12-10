@@ -227,6 +227,21 @@ body {
   animation: sanctuary-rise 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes sanctuary-stage-in {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-sanctuary-stage {
+  animation: sanctuary-stage-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Progressive scroll reveals (visible by default on SSR and no-JS) */
 .sanctuary-reveal {
   transition:
@@ -279,7 +294,8 @@ body {
   .animate-eq-2,
   .animate-eq-3,
   .animate-eq-4,
-  .animate-sanctuary-rise {
+  .animate-sanctuary-rise,
+  .animate-sanctuary-stage {
     animation: none !important;
   }
 

@@ -133,7 +133,7 @@ export function HeroSection({
               target="_blank"
               rel="noopener noreferrer"
               onClick={ctx?.incrementDownloadCount}
-              className={`inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-2xl px-5 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-14 sm:w-auto sm:justify-start sm:px-6 sm:py-3.5 ${SANCTUARY_PRIMARY_CTA}`}
+              className={`inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-xl px-5 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-14 sm:w-auto sm:justify-start sm:px-6 sm:py-3.5 ${SANCTUARY_PRIMARY_CTA}`}
             >
               <Download className="h-5 w-5 shrink-0 text-[#F2D184]" />
               <div className="text-start">
@@ -154,7 +154,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={ctx?.openReleaseNotes}
-              className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-14 sm:flex-none sm:py-3.5 ${SANCTUARY_SECONDARY_BTN}`}
+              className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-14 sm:flex-none sm:py-3.5 ${SANCTUARY_SECONDARY_BTN}`}
             >
               <FileText className="h-4 w-4 text-[#D8B467]" />
               <span>{t.whatsNew}</span>
@@ -164,7 +164,7 @@ export function HeroSection({
               type="button"
               onClick={() => setShowQr((prev) => !prev)}
               aria-expanded={showQr}
-              className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-14 sm:flex-none sm:py-3.5 ${SANCTUARY_SECONDARY_BTN}`}
+              className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-14 sm:flex-none sm:py-3.5 ${SANCTUARY_SECONDARY_BTN}`}
             >
               <QrCode className="h-4 w-4 text-[#D8B467]" />
               <span>{t.scanQr}</span>
@@ -201,7 +201,7 @@ export function HeroSection({
                 href={siteConfig.googlePlayUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/35 bg-[#0D1915] px-3 py-1 text-[11px] font-bold text-[#F5DFA4] transition-colors hover:border-[#D8B467]/65"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/35 bg-[#0D1915] px-3 py-1 text-[11px] font-bold text-[#F5DFA4] transition-colors hover:border-[#D8B467]/65"
               >
                 Google Play
               </a>
@@ -211,13 +211,13 @@ export function HeroSection({
                 href={siteConfig.appStoreUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/35 bg-[#0D1915] px-3 py-1 text-[11px] font-bold text-[#F5DFA4] transition-colors hover:border-[#D8B467]/65"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/35 bg-[#0D1915] px-3 py-1 text-[11px] font-bold text-[#F5DFA4] transition-colors hover:border-[#D8B467]/65"
               >
                 App Store
               </a>
             )}
             {downloadCount > 0 && (
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/30 bg-[#0D1915] px-3 py-1 text-[11px] font-semibold text-[#E5C67E]">
+              <div className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/30 bg-[#0D1915] px-3 py-1 text-[11px] font-semibold text-[#E5C67E]">
                 <Download className="h-3 w-3 text-[#D8B467]" />
                 <span>
                   {downloadCount.toLocaleString(isAr ? "ar-EG" : "en-US")}{" "}
