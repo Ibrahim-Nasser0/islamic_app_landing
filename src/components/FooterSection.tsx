@@ -6,6 +6,7 @@ import {
   MessageSquarePlus,
   ShieldCheck,
   Smartphone,
+  Sparkles,
 } from "lucide-react";
 import { buildLocalizedPath, CommonMessages, Locale } from "@/lib/i18n";
 import {
@@ -42,6 +43,11 @@ export function FooterSection({
 
   const pageLinks = [
     {
+      href: buildLocalizedPath(locale, "/features"),
+      label: f.links.features,
+      icon: Sparkles,
+    },
+    {
       href: buildLocalizedPath(locale, "/about"),
       label: f.links.about,
       icon: BookOpen,
@@ -74,7 +80,7 @@ export function FooterSection({
           className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[520px] -translate-x-1/2 rounded-full bg-[#D8B467]/[0.04] blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="sanctuary-container relative">
           {/* Balanced 3-Column Sanctuary Grid */}
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Column 1: Brand & Waqf Summary */}

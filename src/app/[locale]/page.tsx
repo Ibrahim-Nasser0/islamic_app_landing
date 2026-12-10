@@ -100,7 +100,7 @@ export default async function LocalizedHomePage({
           />
           <TrustStrip items={home.trust} />
           <GoldHairlineDivider />
-          <FeaturesBento section={home.featuresSection} />
+          <FeaturesBento locale={locale} section={home.featuresSection} />
           <InteractiveLockscreenShowcase
             locale={locale}
             messages={home.spotlight}

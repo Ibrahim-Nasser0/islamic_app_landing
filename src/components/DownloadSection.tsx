@@ -116,7 +116,7 @@ export function DownloadSection({
   return (
     <section
       id="download"
-      className="scroll-mt-28 mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24"
+      className="sanctuary-container sanctuary-section-y scroll-mt-24"
     >
       <div className="relative grid items-start gap-8 overflow-hidden rounded-[32px] border border-[var(--sanctuary-gold)]/40 bg-[var(--sanctuary-surface)] p-7 shadow-sm sm:p-10 lg:grid-cols-12">
         <ManuscriptCorners />

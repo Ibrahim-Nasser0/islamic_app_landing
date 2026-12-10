@@ -38,7 +38,10 @@ export function buildLocaleMetadata(params: {
   const arPath = buildLocalizedPath("ar", path);
   const enPath = buildLocalizedPath("en", path);
   const canonicalPath = locale === "en" ? enPath : arPath;
-  const logoUrl = `${siteConfig.siteUrl}/images/app_logo.png`;
+  const ogImageUrl = `${siteConfig.siteUrl}${buildLocalizedPath(
+    locale,
+    "/opengraph-image"
+  )}`;
 
   return {
     title,
@@ -74,18 +77,18 @@ export function buildLocaleMetadata(params: {
       type: "website",
       images: [
         {
-          url: logoUrl,
-          width: 512,
-          height: 512,
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
           alt: siteName,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: [logoUrl],
+      images: [ogImageUrl],
     },
   };
 }
@@ -122,8 +125,26 @@ export function buildHomeJsonLd(params: {
         isAccessibleForFree: true,
         downloadUrl: `${baseUrl}/api/download`,
         installUrl: pageUrl,
+        softwareHelp: `${baseUrl}${buildLocalizedPath(params.locale, "/guide")}`,
+        sameAs: [siteConfig.githubRepoUrl],
         image: logoUrl,
         inLanguage: ["ar", "en"],
+        featureList:
+          params.locale === "ar"
+            ? [
+                "محرك أذان لانهائي بلا إنترنت فوق شاشة القفل (adhan2 / Swift)",
+                "إشعار متابعة الصلاة بعد الأذان (صلّيت ✓) مع الكتم الذكي",
+                "المصحف الشريف بالرسم العثماني ومتتبع الوِرد اليومي",
+                "16,674 حديثاً نبوياً محلياً ببحث فوري FTS5",
+                "لوحة إحصاءات العبادات والتقويم الهجري (±4 أيام) ورمضان والعيد",
+              ]
+            : [
+                "Infinite offline native lockscreen Adhan engine (adhan2 / Swift)",
+                "Post-Prayer Check-In notification with Smart Suppression",
+                "Complete Uthmani Quran with Daily Wird tracking",
+                "16,674 offline Hadiths with instant FTS5 search",
+                "Worship Analytics Dashboard, Hijri Calendar (±4d), Ramadan & Eid tools",
+              ],
         offers: {
           "@type": "Offer",
           price: "0",
@@ -151,7 +172,7 @@ export function buildSubpageJsonLd(params: {
   path: string;
   title: string;
   description: string;
-  pageType: "AboutPage" | "TechArticle" | "WebPage";
+  pageType: "AboutPage" | "TechArticle" | "WebPage" | "CollectionPage";
   homeLabel: string;
   pageLabel: string;
 }) {

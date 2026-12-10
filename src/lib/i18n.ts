@@ -1,6 +1,7 @@
 import type adminAr from "@/locales/ar/admin.json";
 import type aboutAr from "@/locales/ar/about.json";
 import type commonAr from "@/locales/ar/common.json";
+import type featuresAr from "@/locales/ar/features.json";
 import type guideAr from "@/locales/ar/guide.json";
 import type homeAr from "@/locales/ar/home.json";
 import type privacyAr from "@/locales/ar/privacy.json";
@@ -12,6 +13,7 @@ export const LOCALE_COOKIE_NAME = "NEXT_LOCALE";
 
 export type CommonMessages = typeof commonAr;
 export type HomeMessages = typeof homeAr;
+export type FeaturesMessages = typeof featuresAr;
 export type AboutMessages = typeof aboutAr;
 export type GuideMessages = typeof guideAr;
 export type PrivacyMessages = typeof privacyAr;
@@ -33,6 +35,10 @@ const loaders = {
   home: {
     ar: () => import("@/locales/ar/home.json").then((m) => m.default as HomeMessages),
     en: () => import("@/locales/en/home.json").then((m) => m.default as HomeMessages),
+  },
+  features: {
+    ar: () => import("@/locales/ar/features.json").then((m) => m.default as FeaturesMessages),
+    en: () => import("@/locales/en/features.json").then((m) => m.default as FeaturesMessages),
   },
   about: {
     ar: () => import("@/locales/ar/about.json").then((m) => m.default as AboutMessages),
@@ -58,6 +64,10 @@ export async function getCommonMessages(locale: Locale): Promise<CommonMessages>
 
 export async function getHomeMessages(locale: Locale): Promise<HomeMessages> {
   return loaders.home[locale]();
+}
+
+export async function getFeaturesMessages(locale: Locale): Promise<FeaturesMessages> {
+  return loaders.features[locale]();
 }
 
 export async function getAboutMessages(locale: Locale): Promise<AboutMessages> {

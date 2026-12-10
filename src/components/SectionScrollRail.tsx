@@ -89,7 +89,7 @@ export function SectionScrollRail({ locale, messages }: SectionScrollRailProps) 
   return (
     <nav
       aria-label={messages.navLabel}
-      className="fixed end-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 xl:flex 2xl:end-8"
+      className="fixed end-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 xl:flex 2xl:end-7"
     >
       {/* Delicate Vertical Gold Manuscript Thread */}
       <span

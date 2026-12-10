@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import {
+  BellRing,
+  Check,
+  Copy,
+  Heart,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import {
   MUEZZIN_PREVIEWS,
   POST_ADHAN_DUAA,
@@ -36,7 +44,7 @@ export function InteractiveLockscreenShowcase({
 }) {
   const isAr = locale === "ar";
 
-  const [mode, setMode] = useState<"adhan" | "azkar">("adhan");
+  const [mode, setMode] = useState<"adhan" | "azkar" | "checkin">("adhan");
   const [sky, setSky] = useState<SkyKey>("fajr");
   const [selectedMuezzinId, setSelectedMuezzinId] = useState(
     MUEZZIN_PREVIEWS[0].id
@@ -47,6 +55,11 @@ export function InteractiveLockscreenShowcase({
   const [azkarIndex, setAzkarIndex] = useState(0);
   const [remaining, setRemaining] = useState(SAMPLE_AZKAR[0].target);
   const [azkarFinished, setAzkarFinished] = useState(false);
+
+  const [checkinStatus, setCheckinStatus] = useState<
+    "pending" | "done" | "snoozed"
+  >("pending");
+  const [salawatCount, setSalawatCount] = useState(14);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const activeMuezzin =
@@ -133,11 +146,11 @@ export function InteractiveLockscreenShowcase({
   return (
     <section
       id="lockscreen"
-      className={`scroll-mt-28 relative overflow-hidden bg-gradient-to-b ${SKY_GRADIENTS[sky]} py-16 text-white transition-colors duration-500 sm:py-24`}
+      className={`sanctuary-section-y scroll-mt-24 relative overflow-hidden bg-gradient-to-b ${SKY_GRADIENTS[sky]} text-white transition-colors duration-500`}
     >
       <OctagramPatternOverlay />
 
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="sanctuary-container relative">
         <SectionSanctuaryHeader
           centered
           onSky
@@ -167,7 +180,7 @@ export function InteractiveLockscreenShowcase({
                   stopAudio();
                   setMode("azkar");
                 }}
-                className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-5 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
+                className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
                   mode === "azkar"
                     ? "bg-gradient-to-b from-[#E5C67E] to-[#C8A151] text-[#07141A]"
                     : "text-white/85 hover:text-[#E0B866]"
@@ -175,6 +188,21 @@ export function InteractiveLockscreenShowcase({
               >
                 {mode === "azkar" && <RubElHizbMark className="h-3 w-3" />}
                 <span>{t.modeAzkar}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  stopAudio();
+                  setMode("checkin");
+                }}
+                className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${
+                  mode === "checkin"
+                    ? "bg-gradient-to-b from-[#E5C67E] to-[#C8A151] text-[#07141A]"
+                    : "text-white/85 hover:text-[#E0B866]"
+                }`}
+              >
+                {mode === "checkin" && <RubElHizbMark className="h-3 w-3" />}
+                <span>{t.modeCheckin}</span>
               </button>
             </div>
 
@@ -201,7 +229,7 @@ export function InteractiveLockscreenShowcase({
 
         <div className="relative mx-auto mt-10 max-w-xl overflow-hidden rounded-[32px] border border-[#E0B866]/35 bg-black/25 p-6 backdrop-blur-md sm:p-8">
           <ManuscriptCorners color="rgba(224, 184, 102, 0.4)" />
-          {mode === "adhan" ? (
+          {mode === "adhan" && (
             <div className="flex flex-col items-center text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E0B866]/35 bg-white/10 px-4 py-1.5 text-xs font-semibold text-[#FBF7EE]">
                 <RubElHizbMark className="h-3 w-3 text-[#E0B866]" />
@@ -305,7 +333,9 @@ export function InteractiveLockscreenShowcase({
                 )}
               </button>
             </div>
-          ) : (
+          )}
+
+          {mode === "azkar" && (
             <div className="flex flex-col items-center text-center">
               <span className="rounded-full border border-[#E0B866]/35 bg-white/10 px-4 py-1.5 text-xs font-semibold text-[#FBF7EE]">
                 {t.azkarPill} • {azkarIndex + 1} / {SAMPLE_AZKAR.length}
@@ -391,6 +421,101 @@ export function InteractiveLockscreenShowcase({
                   <span>{t.resetAzkar}</span>
                 </button>
               )}
+            </div>
+          )}
+
+          {mode === "checkin" && (
+            <div className="space-y-4 text-start">
+              {/* Interactive Post-Prayer Check-In Notification Card */}
+              <div className="rounded-2xl border border-[#E0B866]/35 bg-[#081512]/85 p-5">
+                <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#E0B866]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <BellRing className="h-3.5 w-3.5" />
+                    <span>{t.checkinPill}</span>
+                  </span>
+                  {checkinStatus !== "pending" && (
+                    <button
+                      type="button"
+                      onClick={() => setCheckinStatus("pending")}
+                      className="inline-flex items-center gap-1 text-[11px] text-white/75 hover:text-[#E0B866]"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      <span>{t.resetInteractive}</span>
+                    </button>
+                  )}
+                </div>
+
+                <h3 className="mt-3 text-lg font-bold text-[#FBF7EE]">
+                  {t.checkinNotifTitle}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/75">
+                  {t.checkinNotifBody}
+                </p>
+
+                {checkinStatus === "pending" ? (
+                  <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setCheckinStatus("done")}
+                      className="min-h-11 rounded-xl border border-[#10B981]/50 bg-[#10B981]/20 px-4 py-2 text-xs font-bold text-[#6EE7B7] transition-colors hover:bg-[#10B981]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
+                    >
+                      {t.checkinDone}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCheckinStatus("snoozed")}
+                      className="min-h-11 rounded-xl border border-[#E0B866]/45 bg-[#E0B866]/15 px-4 py-2 text-xs font-bold text-[#F5DFA4] transition-colors hover:bg-[#E0B866]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
+                    >
+                      {t.checkinSnooze}
+                    </button>
+                  </div>
+                ) : (
+                  <div
+                    className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
+                      checkinStatus === "done"
+                        ? "border-[#10B981]/45 bg-[#10B981]/15 text-[#6EE7B7]"
+                        : "border-[#E0B866]/40 bg-[#E0B866]/15 text-[#F5DFA4]"
+                    }`}
+                  >
+                    {checkinStatus === "done"
+                      ? t.checkinDoneMsg
+                      : t.checkinSnoozedMsg}
+                  </div>
+                )}
+              </div>
+
+              {/* Interactive Salawat +1 Notification Card */}
+              <div className="rounded-2xl border border-[#E0B866]/30 bg-[#081512]/80 p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#E0B866]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Heart className="h-3.5 w-3.5" />
+                    <span>{t.salawatPill}</span>
+                  </span>
+                  <span className="rounded-full border border-[#E0B866]/35 bg-white/5 px-2.5 py-0.5 text-[#F5DFA4]">
+                    {t.salawatTodayLabel}{" "}
+                    <strong className="font-latin">{salawatCount}</strong>
+                  </span>
+                </div>
+
+                <p className="mt-2.5 text-sm font-bold text-[#FBF7EE]">
+                  {t.salawatTitle}
+                </p>
+                <p
+                  dir="rtl"
+                  className="font-sacred mt-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-center text-base text-[#F5DFA4]"
+                >
+                  {t.salawatBody}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setSalawatCount((c) => c + 1)}
+                  className={`mt-3.5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl text-xs font-bold transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_PRIMARY_CTA}`}
+                >
+                  <Check className="h-4 w-4 text-[#F2D184]" />
+                  <span>{t.salawatBtn}</span>
+                </button>
+              </div>
             </div>
           )}
         </div>

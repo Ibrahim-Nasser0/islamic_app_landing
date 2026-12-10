@@ -62,21 +62,21 @@
       },
       {
         "id": "hadith",
-        "title": "Hadith & Hisn Al-Muslim Library",
-        "tag": "Verified Citations",
-        "description": "Authentic selections from Sahih Al-Bukhari, Sahih Muslim, Nawawi 40, and Riyad Al-Salihin alongside Morning & Evening Azkar with references."
+        "title": "Hadith, Hisn Al-Muslim & Duas",
+        "tag": "16,674 Hadiths • FTS5",
+        "description": "Dedicated offline Drift catalog housing 16,674 Hadiths with instant FTS5 search across Bukhari, Muslim, Nawawi 40, and Riyad Al-Salihin, plus timed Azkar (separate Sleep & Waking-Up) and categorized Duas."
       },
       {
         "id": "prayers",
-        "title": "Astronomical Prayer Math & Qibla",
+        "title": "Astronomical Prayer Math, Qibla & Hijri",
         "tag": "On-Device Math",
-        "description": "Local astronomical calculations supporting major calculation methods (Umm Al-Qura, Egyptian Survey, MWL, etc.) paired with a haptic Qibla compass."
+        "description": "Local astronomical calculations supporting major methods paired with a haptic Qibla compass and full Hijri calendar with ±4 days crescent adjustment."
       },
       {
         "id": "audio",
-        "title": "Curated Muezzin Audio",
-        "tag": "islamweb.net",
-        "description": "Bundled Makkah Sanctuary, Sheikh Abdulbasit, and Sheikh Al-Afasy Adhan recordings sourced from islamweb.net, ready to play offline."
+        "title": "Audio & Reminder Sources",
+        "tag": "islamweb • Archive • ZEDGE",
+        "description": "Adhan voices (Makkah, Abdulbasit, Al-Afasy) via islamweb.net; Eid Takbeerat (Sheikh Ali Mullah) via Archive.org; 'Salli Ala Muhammad' by Ahmed_AbdElnaser and pre-Adhan alert by 3mrmokhtar via ZEDGE; plus spoken prayer-name alerts and a local harmonic chime."
       },
       {
         "id": "mosques",
@@ -86,9 +86,9 @@
       },
       {
         "id": "native",
-        "title": "Lockscreen & Alarm Engine",
-        "tag": "Kotlin + SwiftUI",
-        "description": "Native Android AlarmClock + Foreground MediaPlayback service, with SwiftUI Lockscreen & Time-Sensitive alert support prepared for iOS."
+        "title": "Infinite Native Alarm & Lockscreen Engine",
+        "tag": "adhan2 + Swift",
+        "description": "Self-replenishing native engine powered by adhan2 on Android and IosPrayerCalculator + BGTaskScheduler on iOS so Adhan, post-prayer check-ins, and reminders never stop."
       }
     ]
   },

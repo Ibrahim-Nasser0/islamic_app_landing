@@ -1,0 +1,277 @@
+{
+  "seo": {
+    "title": "All 15 Features of Zad Al-Muslim — Offline, Ad-Free Islamic Companion",
+    "description": "Explore all 15 features inside Zad Al-Muslim: Infinite native lockscreen Adhan engine, Post-Prayer Check-In, Worship Dashboard, 16,674 offline Hadiths (FTS5), Uthmani Quran & Daily Wird, Ramadan & Eid tools — 100% ad-free."
+  },
+  "eyebrow": "Complete Capabilities • 15 Integrated Features",
+  "title": "Everything for your daily worship — in one serene sanctuary",
+  "subtitle": "Every feature in Zad Al-Muslim is engineered offline-first with nocturnal calm, zero ads, and zero behavioral tracking.",
+  "proofMetrics": [
+    {
+      "value": "15",
+      "label": "Integrated Features",
+      "detail": "Prayer, Quran, Dhikr & Seasons"
+    },
+    {
+      "value": "16,674",
+      "label": "Offline Hadiths",
+      "detail": "Instant FTS5 local search"
+    },
+    {
+      "value": "∞",
+      "label": "Infinite Adhan Engine",
+      "detail": "adhan2 & Swift BGTask"
+    },
+    {
+      "value": "0",
+      "label": "Ads or Trackers",
+      "detail": "Open-source Sadaqah Jariyah"
+    }
+  ],
+  "filterLabel": "Filter features by category",
+  "categories": [
+    { "id": "all", "label": "All (15)" },
+    { "id": "prayers", "label": "Prayer & Adhan" },
+    { "id": "sacred", "label": "Quran, Hadith & Azkar" },
+    { "id": "worship", "label": "Tracking & Seasons" },
+    { "id": "privacy", "label": "Privacy & Readiness" }
+  ],
+  "items": [
+    {
+      "id": "infinite-adhan",
+      "category": "prayers",
+      "icon": "bell",
+      "badge": "Infinite Native Engine",
+      "title": "Infinite Offline Adhan Engine",
+      "desc": "Computes and self-replenishes rolling 14-day prayer schedules natively via adhan2 on Android and IosPrayerCalculator + BGTaskScheduler on iOS — even if you never open the app for weeks.",
+      "bullets": [
+        "100% offline astronomical calculations with zero network reliance.",
+        "Auto-restores after phone reboots, OS updates, or timezone changes.",
+        "Supports major global calculation methods and Madhabs."
+      ]
+    },
+    {
+      "id": "lockscreen-sanctuary",
+      "category": "prayers",
+      "icon": "smartphone",
+      "badge": "Over Lockscreen",
+      "title": "Native Lockscreen Adhan & Azkar UI",
+      "desc": "A lightweight native overlay (~12MB) booting in under 50ms that plays full Makkah, Abdulbasit, or Al-Afasy Adhan with the post-Adhan supplication right on lockscreen.",
+      "bullets": [
+        "Dedicated MediaPlayback Foreground Service prevents mid-call cutoffs.",
+        "Four atmospheric prayer skies adapting to Fajr, Dhuhr, Maghrib, and Isha.",
+        "Instant buttons to stop Adhan, open Qibla, or read Azkar."
+      ]
+    },
+    {
+      "id": "post-prayer-checkin",
+      "category": "prayers",
+      "icon": "check-circle",
+      "badge": "New • Interactive",
+      "title": "Post-Prayer Check-In Notification",
+      "desc": "A gentle follow-up notification after each prayer (customizable 5–120 minutes) so you can mark your prayer done straight from the shade without opening the app.",
+      "bullets": [
+        "'Prayed ✓' records the prayer idempotently into Worship Stats immediately.",
+        "'Not yet (Remind me)' schedules one gentle snooze before the next prayer.",
+        "Smart Suppression auto-silences the alert if you already logged the prayer."
+      ]
+    },
+    {
+      "id": "pre-adhan-voice",
+      "category": "prayers",
+      "icon": "volume",
+      "badge": "Spoken Prayer Name",
+      "title": "Customizable Pre-Adhan Audio Alerts",
+      "desc": "Choose your preparation window (5, 10, or 15 minutes before Adhan) paired with four serene notification styles.",
+      "bullets": [
+        "Spoken Arabic voice naming the exact upcoming prayer.",
+        "Short human alert, local harmonic chime, or vibration-only mode.",
+        "Clean in-settings customization sheet with live preview."
+      ]
+    },
+    {
+      "id": "qibla-compass",
+      "category": "prayers",
+      "icon": "compass",
+      "badge": "Haptic Snap",
+      "title": "Tactile Qibla Compass",
+      "desc": "Real-time bearing toward the Kaaba using device magnetometers with clear degree readout and tactile alignment confirmation.",
+      "bullets": [
+        "Subtle haptic feedback the instant you align with Makkah.",
+        "Offline great-circle distance calculation from your coordinates.",
+        "Crisp readability in both light and nocturnal themes."
+      ]
+    },
+    {
+      "id": "nearby-mosques",
+      "category": "prayers",
+      "icon": "map-pin",
+      "badge": "Strictly On-Demand",
+      "title": "Nearby Mosques Sanctuary Map",
+      "desc": "Interactive OpenStreetMap view with visual radius rings (1km, 3km, 5km) and a swipeable floating mosque card deck.",
+      "bullets": [
+        "Seamless toggle between interactive map deck and instant-search list.",
+        "Estimated distance and one-tap handoff to turn-by-turn navigation.",
+        "Network access occurs strictly when opened — zero background tracking."
+      ]
+    },
+    {
+      "id": "uthmani-quran",
+      "category": "sacred",
+      "icon": "book-open",
+      "badge": "114 Surahs Offline",
+      "title": "Complete Uthmani Holy Quran",
+      "desc": "Eye-friendly bundled Amiri typography with full 114 Surah and 30 Juz navigation plus fast keyword search.",
+      "bullets": [
+        "Bookmarks and instant resume right where you last paused.",
+        "Sacred Quranic Arabic text always remains authentic across all languages.",
+        "High-contrast calm surfaces tuned for extended reading."
+      ]
+    },
+    {
+      "id": "daily-wird",
+      "category": "sacred",
+      "icon": "bookmark",
+      "badge": "Editorial Home Card",
+      "title": "Daily Quran Wird & Khatma Tracker",
+      "desc": "Set a realistic daily Quran goal and monitor your reading streak right from Home and the Worship Dashboard.",
+      "bullets": [
+        "Unified Sanctuary Editorial Card keeps your daily Wird front and center.",
+        "One-tap jump straight back to your current Mushaf position.",
+        "Persisted reliably in local Drift SQLite storage."
+      ]
+    },
+    {
+      "id": "timed-azkar",
+      "category": "sacred",
+      "icon": "heart",
+      "badge": "Separate Sleep & Wake",
+      "title": "Timed Azkar & Two-Way Lockscreen Sync",
+      "desc": "Morning, Evening, and Post-Prayer Azkar — plus clearly separated Sleep and Waking-Up Azkar — surfaced automatically by time of day.",
+      "bullets": [
+        "Two-way sync between the native lockscreen counter and the app.",
+        "Clear scholarly references and virtues on every card.",
+        "Authentic Prophetic Arabic text preserved in both Arabic and English modes."
+      ]
+    },
+    {
+      "id": "hadith-catalog",
+      "category": "sacred",
+      "icon": "scroll",
+      "badge": "16,674 Hadiths • FTS5",
+      "title": "Offline Prophetic Hadith Encyclopedia",
+      "desc": "A dedicated Drift SQLite catalog storing 16,674 authentic Hadiths with instant FTS5 full-text search completely offline.",
+      "bullets": [
+        "Browse by classical collections plus a curated Daily Hadith card on Home.",
+        "Arabic diacritic-normalized search returns results in milliseconds.",
+        "One-tap copy and citation sharing."
+      ]
+    },
+    {
+      "id": "tasbeeh-duas",
+      "category": "sacred",
+      "icon": "sparkles",
+      "badge": "Free/Wird + Duas",
+      "title": "Smart Tasbeeh & Categorized Duas",
+      "desc": "Dual-mode tactile Tasbeeh (Free & Wird) paired with an offline categorized Duas library and favorites.",
+      "bullets": [
+        "Milestone haptics at 33 and 100 with automatic daily logging.",
+        "Authentic Quranic and Prophetic Duas stored locally in Drift.",
+        "Quick-access favorites for daily supplications."
+      ]
+    },
+    {
+      "id": "worship-dashboard",
+      "category": "worship",
+      "icon": "bar-chart",
+      "badge": "Stats & Streaks",
+      "title": "Worship Analytics Dashboard",
+      "desc": "A calm personal overview tracking your 5 daily prayers, fasting days, Tasbeeh, Salawat count, Khatma progress, and consistency streaks.",
+      "bullets": [
+        "Log prayers from Home, Dashboard, or directly from notifications.",
+        "Clear weekly and monthly reflection without gamified clutter.",
+        "100% private — your worship records never leave your phone."
+      ]
+    },
+    {
+      "id": "hijri-calendar",
+      "category": "worship",
+      "icon": "calendar",
+      "badge": "Crescent Offset ±4d",
+      "title": "Full Hijri Calendar & Crescent Offset",
+      "desc": "Complete monthly Hijri calendar highlighting Islamic occasions alongside prayer times for any selected date.",
+      "bullets": [
+        "Adjustable crescent moon offset from -4 to +4 days to match local sightings.",
+        "Highlights White Days, Mondays/Thursdays, and blessed seasons.",
+        "Synced live with the Home Hero banner."
+      ]
+    },
+    {
+      "id": "ramadan-eid-salawat",
+      "category": "worship",
+      "icon": "moon",
+      "badge": "Ramadan, Eid & ﷺ",
+      "title": "Ramadan Mode, Eid Takbeerat & Salawat (+1)",
+      "desc": "Complete seasonal and daily companions: astronomical Ramadan Imsakiyah, Makkah Eid Takbeerat player, and periodic Salawat reminders.",
+      "bullets": [
+        "Dedicated audio alerts for Suhoor, Taraweeh, and Odd Nights.",
+        "Bundled Makkah Eid Takbeerat (Sheikh Ali Mullah) plus Eid Sunnahs.",
+        "Periodic 'Salli Ala Muhammad ﷺ' alert with customizable Quiet Hours and one-tap (+1) logging."
+      ]
+    },
+    {
+      "id": "privacy-readiness",
+      "category": "privacy",
+      "icon": "shield",
+      "badge": "Offline-First • 0 Trackers",
+      "title": "Strict Privacy & Permission Diagnostics",
+      "desc": "No accounts, no ads, no analytics — paired with a built-in diagnostic checklist verifying your device's alarm readiness.",
+      "bullets": [
+        "Permissions Checklist Sheet and live Alarm Coverage Badge.",
+        "Locally bundled Cairo & Amiri fonts prevent silent startup requests.",
+        "Open-source repository with SHA-256 verified APK builds."
+      ]
+    }
+  ],
+  "comparison": {
+    "eyebrow": "Why Muslims Choose It",
+    "title": "A clear difference in every daily moment",
+    "subtitle": "A calm, objective look at how Zad Al-Muslim solves everyday frustrations in typical prayer apps:",
+    "colTopic": "Standard",
+    "colTypical": "Typical Prayer Apps",
+    "colZad": "Zad Al-Muslim",
+    "rows": [
+      {
+        "topic": "Adhan after closing the app",
+        "typical": "Stops after a few days or cuts off on lockscreen",
+        "zad": "Infinite native engine (adhan2 / Swift) auto-replenishes & plays over lockscreen"
+      },
+      {
+        "topic": "Ads & Privacy",
+        "typical": "Intrusive full-screen ads and location tracking",
+        "zad": "0 ads, 0 trackers, 100% on-device worship storage"
+      },
+      {
+        "topic": "Prayer follow-up",
+        "typical": "Ends the moment the Adhan sound finishes",
+        "zad": "Gentle post-prayer check-in with 'Prayed ✓' & Smart Suppression"
+      },
+      {
+        "topic": "True offline support",
+        "typical": "Requires internet for times, Hadith, or fonts",
+        "zad": "Quran, 16,674 Hadiths, prayer math, audio & fonts all bundled locally"
+      },
+      {
+        "topic": "Trust & Verification",
+        "typical": "Closed-source binaries with opaque permissions",
+        "zad": "Open-source codebase with SHA-256 checksums for every APK"
+      }
+    ]
+  },
+  "closingCta": {
+    "title": "Ready for a calm, ad-free worship sanctuary?",
+    "subtitle": "Download the latest Android release for free with automatic architecture detection and SHA-256 verification.",
+    "downloadBtn": "Download Android APK",
+    "guideBtn": "Phone Adhan Setup Guide"
+  }
+}

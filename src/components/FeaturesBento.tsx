@@ -1,4 +1,7 @@
+import Link from "next/link";
 import {
+  ArrowLeft,
+  ArrowRight,
   BellRing,
   BookOpen,
   Clock,
@@ -6,11 +9,12 @@ import {
   Heart,
   MapPin,
 } from "lucide-react";
-import { HomeMessages } from "@/lib/i18n";
+import { buildLocalizedPath, HomeMessages, Locale } from "@/lib/i18n";
 import {
   EqualizerBars,
   ManuscriptCorners,
   OctagonalIconFrame,
+  SANCTUARY_SECONDARY_BTN,
   SectionSanctuaryHeader,
 } from "./GeometricMotifs";
 
@@ -24,14 +28,17 @@ const CARD_ICONS = {
 } as const;
 
 export function FeaturesBento({
+  locale,
   section,
 }: {
+  locale: Locale;
   section: HomeMessages["featuresSection"];
 }) {
+  const ArrowIcon = locale === "ar" ? ArrowLeft : ArrowRight;
   return (
     <section
       id="features"
-      className="scroll-mt-28 mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24"
+      className="sanctuary-container sanctuary-section-y scroll-mt-24"
     >
       <SectionSanctuaryHeader
         eyebrow={section.eyebrow}
@@ -102,6 +109,16 @@ export function FeaturesBento({
             </div>
           );
         })}
+      </div>
+
+      <div className="mt-8 flex justify-center">
+        <Link
+          href={buildLocalizedPath(locale, "/features")}
+          className={`inline-flex min-h-12 items-center gap-2 rounded-2xl px-6 py-3 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:text-sm ${SANCTUARY_SECONDARY_BTN}`}
+        >
+          <span>{section.exploreAllCta}</span>
+          <ArrowIcon className="h-4 w-4 text-[#D8B467]" />
+        </Link>
       </div>
     </section>
   );

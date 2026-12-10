@@ -41,7 +41,56 @@
       "stopAdhan": "Stop Adhan",
       "qiblaBtn": "Qibla 🧭",
       "openAppBtn": "Open App ↗",
-      "nativeBadge": "AlarmClock Native"
+      "nativeBadge": "Infinite Native Engine",
+      "sceneHome": "Home",
+      "sceneCheckin": "Check-In",
+      "sceneLockscreen": "Lockscreen",
+      "hijriDate": "1 Rajab 1448 AH",
+      "gregorianDate": "10 Dec 2026",
+      "locationLabel": "Ismailia, Egypt",
+      "occasionPill": "1st of Rajab",
+      "nextPrayerLabel": "Next Prayer",
+      "timeOfDayLabel": "Midday Radiance",
+      "nextPrayerFull": "Dhuhr Prayer",
+      "nextPrayerTime": "11:45 AM",
+      "sunriseMeta": "Sunrise 06:37 AM",
+      "countdownPrefix": "Remaining",
+      "nextPrayerCountdown": "01:16:56",
+      "progressLabel": "Dhuhr • 75%",
+      "dockPrayers": "Today's Prayers",
+      "dockSalawat": "Salawat ﷺ",
+      "dockWird": "Daily Wird",
+      "dockWirdValue": "5 Ayahs",
+      "todayPrayersHeading": "Today's Prayers",
+      "prayersCountSuffix": "prayers",
+      "sunriseBadge": "Sunrise",
+      "nextBadge": "Next",
+      "upcomingBadge": "Upcoming",
+      "loggedBadge": "Prayed ✓",
+      "quickQibla": "Qibla",
+      "quickMosques": "Mosques",
+      "quickLog": "Prayer Log",
+      "quickTasbeeh": "Tasbeeh",
+      "navHome": "Home",
+      "currentAzkarTitle": "Current Period Azkar",
+      "currentAzkarSnippet": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+      "prayers": {
+        "fajr": "Fajr",
+        "sunrise": "Sunrise",
+        "dhuhr": "Dhuhr",
+        "asr": "Asr",
+        "maghrib": "Maghrib",
+        "isha": "Isha"
+      },
+      "checkinBadge": "Now • 30m after Adhan",
+      "checkinTitle": "Did you pray Dhuhr?",
+      "checkinBody": "Log it straight from the notification without opening the app — auto-suppressed if already logged.",
+      "checkinDoneBtn": "Prayed ✓",
+      "checkinSnoozeBtn": "Not yet (Remind)",
+      "checkinLoggedState": "May Allah accept it! Dhuhr logged for today ✓",
+      "checkinSnoozedState": "One gentle reminder scheduled in 15 min before Asr",
+      "checkinReset": "Reset preview",
+      "checkinProgressLabel": "Today's logged prayers"
     }
   },
   "releaseModal": {
@@ -70,20 +119,20 @@
       "detail": "Plus local prayer math"
     },
     {
-      "metric": "7 Days",
-      "label": "Native Pre-Scheduled",
-      "detail": "Android & iOS Native"
+      "metric": "∞",
+      "label": "Infinite Adhan Engine",
+      "detail": "adhan2 & Swift BGTask"
     }
   ],
   "appTour": {
-    "eyebrow": "Inside The App Worlds",
+    "eyebrow": "Inside Six Sanctuary Worlds",
     "title": "A cohesive worship flow crafted for focus, not noise",
-    "subtitle": "Explore the nocturnal Sanctuary screens and test live prayer previews across major cities.",
+    "subtitle": "Explore the nocturnal Sanctuary screens, live city prayer previews, worship dashboard, and seasonal tools.",
     "citySwitcherLabel": "Preview city times:",
     "quranDemo": {
       "header": "Surah Al-Fatihah • Makkiyah",
       "juz": "Juz 1",
-      "page": "Page 1"
+      "page": "Wird: 4 / 4 pages ✓"
     },
     "prayerNames": {
       "fajr": "Fajr",
@@ -92,58 +141,93 @@
       "maghrib": "Maghrib",
       "isha": "Isha"
     },
+    "worshipDemo": {
+      "header": "Today's Worship • 12-Day Streak",
+      "prayersLabel": "Prayers Logged",
+      "salawatLabel": "Salawat Today",
+      "wirdLabel": "Khatma Progress",
+      "checkinHint": "Post-prayer check-in (5–120 min) with Smart Suppression"
+    },
+    "seasonsDemo": {
+      "header": "Ramadan, Eid & Hijri Calendar",
+      "hijriAdjust": "Crescent Offset: -4 to +4 days",
+      "suhoorLabel": "Suhoor & Taraweeh Alerts",
+      "eidLabel": "Eid Takbeerat • Makkah"
+    },
     "mosqueDemo": {
       "name": "Al-Fath Mosque",
       "distance": "320 m",
-      "walkTime": "Approx. 4 mins walk"
+      "walkTime": "Approx. 4 mins walk • 3 km radius"
     },
     "hadithDemo": {
-      "book": "Nawawi 40",
+      "book": "16,674 Hadiths • FTS5 Search",
       "tasbeehLabel": "Daily Tasbeeh"
     },
     "tabs": [
       {
         "id": "quran",
-        "title": "Uthmani Mushaf",
+        "title": "Uthmani Mushaf & Wird",
         "badge": "Night Reading Comfort",
-        "headline": "Eye-friendly nocturnal Uthmani pages with instant bookmarking",
+        "headline": "Eye-friendly nocturnal Uthmani pages with Daily Wird tracking",
         "points": [
-          "Complete 114 Surahs and 30 Juz index with fast search.",
-          "Saved reading bookmarks so you resume right where you paused.",
+          "Complete 114 Surahs and 30 Juz index with fast search and bookmarks.",
+          "Built-in Daily Quran Wird card to sustain steady Khatma progress.",
           "Authentic Arabic Quranic script preserved across every language."
         ]
       },
       {
         "id": "prayers",
-        "title": "Prayers & Qibla",
+        "title": "Prayers, Alerts & Qibla",
         "badge": "Live City Switcher",
-        "headline": "Second-accurate times with tactile Qibla compass alignment",
+        "headline": "Second-accurate times with spoken pre-Adhan alerts & Qibla",
         "points": [
           "Automatic GPS or manual city selection with Hijri calendar sync.",
-          "Gentle 5-minute pre-prayer alert to prepare for wudu.",
+          "Pre-Adhan reminder (5/10/15 min) with spoken prayer-name voice or soft chime.",
           "Real-time compass dial with subtle haptic snap toward Makkah."
+        ]
+      },
+      {
+        "id": "worship",
+        "title": "Worship Stats & Check-In",
+        "badge": "Post-Prayer Check-In",
+        "headline": "Track your 5 daily prayers & streaks with smart check-in alerts",
+        "points": [
+          "Gentle post-prayer notification (5–120 min) with 'Prayed ✓' and 'Remind me' actions.",
+          "Smart Suppression automatically silences the check-in if you already logged the prayer.",
+          "Unified dashboard for prayers, fasting, Tasbeeh, Salawat, and Khatma streaks."
+        ]
+      },
+      {
+        "id": "seasons",
+        "title": "Ramadan, Eid & Hijri",
+        "badge": "Crescent Offset ±4d",
+        "headline": "Ramadan Imsakiyah, full Hijri calendar, and Eid Takbeerat",
+        "points": [
+          "Complete Hijri calendar with ±4 days crescent adjustment and daily timings.",
+          "Dedicated audio reminders for Suhoor, Taraweeh, and Odd Nights.",
+          "Built-in Makkah Eid Takbeerat player alongside authentic Eid Sunnahs."
         ]
       },
       {
         "id": "mosques",
         "title": "Nearby Mosques",
         "badge": "OpenStreetMap Live",
-        "headline": "Locate the nearest mosque around you even while traveling",
+        "headline": "Interactive Sanctuary map with swipeable mosque cards",
         "points": [
-          "Flexible search radius: 500m, 1km, 3km, or 5km.",
-          "Estimated walking and driving times to each mosque.",
-          "One-tap handoff to turn-by-turn maps navigation."
+          "Visual search radius rings (1km, 3km, 5km) directly on the map.",
+          "Swipeable floating mosque deck plus instant search in list view.",
+          "Runs strictly on-demand with zero background location tracking."
         ]
       },
       {
         "id": "hadith",
-        "title": "Hadith & Azkar",
-        "badge": "Verified Sources",
-        "headline": "Authentic Hadith collections and smart tactile Tasbeeh",
+        "title": "16,674 Hadiths & Azkar",
+        "badge": "Instant FTS5 Search",
+        "headline": "Offline Hadith catalog, timed Azkar, Duas & smart Tasbeeh",
         "points": [
-          "Built-in Bukhari, Muslim, Nawawi 40, and Riyad Al-Salihin.",
-          "Smart Tasbeeh counter with milestone haptics at 33 and 100.",
-          "Clear scholarly citations and virtues on every dhikr card."
+          "16,674 Hadiths in a dedicated offline Drift catalog with instant FTS5 search.",
+          "Timed Azkar (with separate Sleep & Waking-Up) plus a full Duas library.",
+          "Free & Wird Tasbeeh modes with tactile milestone haptics."
         ]
       }
     ]
@@ -151,68 +235,83 @@
   "featuresSection": {
     "eyebrow": "Craft & Architecture",
     "title": "Thoughtful engineering behind every daily moment",
-    "subtitle": "Designed under strict zero-clutter standards combining fast native response with quiet typographic clarity.",
+    "subtitle": "15 integrated features built under strict zero-clutter standards combining native speed with quiet clarity.",
+    "exploreAllCta": "Explore All 15 Features in Detail",
     "cards": [
       {
         "id": "native",
         "featured": true,
-        "badge": "Full Lockscreen Reliability",
-        "title": "Independent Native Adhan Sanctuary that never cuts off mid-call",
-        "desc": "Audio never stops after 2 seconds. Android uses AlarmClock scheduling and a dedicated mediaPlayback Foreground Service decoupled from Flutter to play Makkah, Abdulbasit, or Al-Afasy cleanly.",
+        "badge": "Infinite Offline Adhan Engine",
+        "title": "Self-replenishing Native Adhan Sanctuary that never stops",
+        "desc": "Works even if you don't open the app for weeks! Android computes rolling 14-day schedules natively via adhan2 + AlarmClock + MediaPlayback Service, while iOS uses IosPrayerCalculator + BGTaskScheduler.",
         "techBadges": [
-          "Exact System Alarm (AlarmManager.setAlarmClock)",
+          "Self-Replenishing Math (adhan2 + AlarmClock)",
           "Guaranteed Audio Focus (AudioAttributes.USAGE_ALARM)",
-          "Native Lockscreen Extension (SwiftUI)"
+          "Post-Prayer Check-In & Lockscreen UI (Kotlin + Swift)"
         ]
       },
       {
         "id": "quran",
         "featured": false,
-        "badge": "114 Surahs Offline",
-        "title": "Holy Quran in Uthmani Script",
-        "desc": "Readable Amiri typography tailored for sustained nocturnal recitation.",
+        "badge": "114 Surahs + Daily Wird",
+        "title": "Uthmani Quran & Daily Wird",
+        "desc": "Nocturnal Amiri typography paired with Daily Wird tracking, bookmarks, and Khatma progress.",
         "techBadges": []
       },
       {
         "id": "azkar",
         "featured": false,
-        "badge": "Two-Way Sync",
-        "title": "Lockscreen Azkar Companion",
-        "desc": "Complete Morning/Evening Azkar on lockscreen and sync straight into the app.",
+        "badge": "Check-In + Two-Way Sync",
+        "title": "Post-Prayer Check-In & Azkar",
+        "desc": "One-tap 'Prayed ✓' notification with Smart Suppression, lockscreen Azkar, and Salawat (+1).",
         "techBadges": []
       },
       {
         "id": "prayers",
         "featured": false,
-        "badge": "Local Calculations",
-        "title": "Prayer Times & Hijri Calendar",
-        "desc": "High astronomical precision with zero background data drain.",
+        "badge": "Dashboard + Hijri ±4d",
+        "title": "Worship Analytics & Seasons",
+        "desc": "Track prayers, fasting, streaks, Hijri calendar (±4 days), Ramadan Imsakiyah, and Eid Takbeerat.",
         "techBadges": []
       },
       {
         "id": "qibla",
         "featured": false,
-        "badge": "Live Sensors",
-        "title": "Qibla Compass Alignment",
-        "desc": "Smooth magnetometer dial with physical haptic feedback at alignment.",
+        "badge": "Spoken Alerts + Qibla",
+        "title": "Qibla Compass & Pre-Adhan Voice",
+        "desc": "Haptic magnetometer alignment plus spoken prayer-name reminders or soft chimes.",
         "techBadges": []
       },
       {
         "id": "mosques",
         "featured": false,
-        "badge": "Ad-Free Waqf",
-        "title": "Mosques Map & Hadith Library",
-        "desc": "Clean OSM nearby mosque finder alongside authentic Prophetic books.",
+        "badge": "16,674 Hadiths + Maps",
+        "title": "Nearby Mosques & Hadith FTS5",
+        "desc": "Swipeable OSM mosque deck alongside 16,674 offline Hadiths with instant FTS5 search.",
         "techBadges": []
       }
     ]
   },
   "spotlight": {
     "eyebrow": "Interactive Browser Preview",
-    "title": "Experience the Lockscreen Adhan & Azkar UI live",
-    "subtitle": "Switch prayer sky atmospheres, play real Muezzin previews, and tap the Azkar counter ring right in your browser.",
+    "title": "Experience Lockscreen Adhan, Azkar & Smart Check-In live",
+    "subtitle": "Switch prayer skies, play real Muezzin previews, tap the Azkar ring, or test 'Prayed ✓' and Salawat (+1) notifications right here.",
     "modeAdhan": "Adhan Mode",
     "modeAzkar": "Azkar Companion",
+    "modeCheckin": "Check-In & Salawat",
+    "checkinPill": "Post-Prayer Check-In • 30m after Adhan",
+    "checkinNotifTitle": "Did you pray Asr?",
+    "checkinNotifBody": "Tap to log it straight into Worship Stats without opening the app — auto-suppressed if already logged.",
+    "checkinDone": "Prayed ✓",
+    "checkinSnooze": "Not yet (Remind me)",
+    "checkinDoneMsg": "May Allah accept it! Asr recorded in today's worship log ✓",
+    "checkinSnoozedMsg": "One gentle reminder scheduled in 15 min before the next prayer.",
+    "salawatPill": "Periodic Reminder • Quiet Hours 11 PM – 5 AM",
+    "salawatTitle": "Send Salawat upon Prophet Muhammad ﷺ",
+    "salawatBody": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+    "salawatBtn": "Done ﷺ (+1)",
+    "salawatTodayLabel": "Today's Salawat:",
+    "resetInteractive": "Reset Demo",
     "skyLabels": {
       "fajr": "Fajr Dawn",
       "dhuhr": "Dhuhr Emerald",
@@ -251,8 +350,8 @@
     "steps": [
       {
         "step": "01",
-        "title": "Native AlarmClock Scheduling",
-        "desc": "Bypasses Android Doze restrictions and auto-restores 7 days of alarms after device reboots or timezone shifts."
+        "title": "Infinite adhan2 & AlarmClock Engine",
+        "desc": "Computes and self-replenishes rolling 14-day schedules natively without opening the app, bypassing Doze and surviving reboots."
       },
       {
         "step": "02",

@@ -115,6 +115,7 @@ test("Modular Locale Files Completeness (src/locales/ar vs src/locales/en)", asy
     assert.deepEqual(arFiles, enFiles);
     assert.ok(arFiles.includes("common.json"));
     assert.ok(arFiles.includes("home.json"));
+    assert.ok(arFiles.includes("features.json"));
     assert.ok(arFiles.includes("about.json"));
     assert.ok(arFiles.includes("guide.json"));
     assert.ok(arFiles.includes("privacy.json"));
@@ -173,6 +174,23 @@ test("Domain-Specific Localization Rules", async (t) => {
     assert.equal(homeAr.faqSection.items.length, homeEn.faqSection.items.length);
   });
 
+  await t.test("features catalog contains all 15 symmetric AR/EN items", () => {
+    const featuresAr = readJson("ar", "features") as {
+      items: Array<{ id: string; category: string; bullets: string[] }>;
+    };
+    const featuresEn = readJson("en", "features") as typeof featuresAr;
+    assert.equal(featuresAr.items.length, 15);
+    assert.equal(featuresEn.items.length, 15);
+    for (let i = 0; i < featuresAr.items.length; i++) {
+      assert.equal(featuresAr.items[i].id, featuresEn.items[i].id);
+      assert.equal(featuresAr.items[i].category, featuresEn.items[i].category);
+      assert.equal(
+        featuresAr.items[i].bullets.length,
+        featuresEn.items[i].bullets.length
+      );
+    }
+  });
+
   await t.test("admin namespace has localized Arabic strings", () => {
     assert.ok(/[\u0600-\u06FF]/.test(adminAr.allAdmins));
   });
@@ -189,14 +207,18 @@ test("i18n Path & Locale Helpers", async (t) => {
   await t.test("buildLocalizedPath uses unprefixed routes for primary Arabic locale", () => {
     assert.equal(buildLocalizedPath("ar", "/"), "/");
     assert.equal(buildLocalizedPath("ar", "/guide"), "/guide");
+    assert.equal(buildLocalizedPath("ar", "/features"), "/features");
     assert.equal(buildLocalizedPath("ar", "/#download"), "/#download");
     assert.equal(buildLocalizedPath("en", "/"), "/en");
     assert.equal(buildLocalizedPath("en", "/guide"), "/en/guide");
+    assert.equal(buildLocalizedPath("en", "/features"), "/en/features");
     assert.equal(buildLocalizedPath("en", "/#download"), "/en#download");
   });
 
   await t.test("switchLocaleInPath preserves current route across locales", () => {
     assert.equal(switchLocaleInPath("/", "en"), "/en");
+    assert.equal(switchLocaleInPath("/features", "en"), "/en/features");
+    assert.equal(switchLocaleInPath("/en/features", "ar"), "/features");
     assert.equal(switchLocaleInPath("/guide", "en"), "/en/guide");
     assert.equal(switchLocaleInPath("/en", "ar"), "/");
     assert.equal(switchLocaleInPath("/en/privacy", "ar"), "/privacy");

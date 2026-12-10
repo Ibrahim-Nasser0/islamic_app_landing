@@ -17,7 +17,7 @@ import { ManuscriptCorners, RubElHizbMark } from "./GeometricMotifs";
 interface SiteHeaderProps {
   locale: Locale;
   messages: CommonMessages;
-  activePage: "home" | "about" | "guide" | "privacy";
+  activePage: "home" | "features" | "about" | "guide" | "privacy";
 }
 
 export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
@@ -66,6 +66,11 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
       label: messages.nav.home,
     },
     {
+      id: "features" as const,
+      href: buildLocalizedPath(locale, "/features"),
+      label: messages.nav.features,
+    },
+    {
       id: "guide" as const,
       href: buildLocalizedPath(locale, "/guide"),
       label: messages.nav.guide,
@@ -96,7 +101,7 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
           scrolled ? "max-h-0 border-b-0 opacity-0" : "max-h-9 opacity-100"
         }`}
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-5 py-1.5 sm:px-8">
+        <div className="sanctuary-container flex items-center justify-center gap-3 py-1.5">
           <span className="h-px max-w-20 flex-1 bg-gradient-to-r from-transparent to-[#D8B467]/45" />
           <RubElHizbMark className="h-2.5 w-2.5 text-[#D8B467]/75" />
           <p
@@ -113,8 +118,8 @@ export function SiteHeader({ locale, messages, activePage }: SiteHeaderProps) {
 
       {/* Main Architectural Sanctuary Bar */}
       <div
-        className={`mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 transition-all duration-300 sm:px-8 ${
-          scrolled ? "py-2.5" : "py-3.5"
+        className={`sanctuary-container flex items-center justify-between gap-3 transition-all duration-300 ${
+          scrolled ? "py-2" : "py-2.5 sm:py-3"
         }`}
       >
         {/* Illuminated Octagonal Medallion Crest + Calligraphic Brand */}

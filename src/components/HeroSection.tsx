@@ -1,30 +1,25 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import {
-  BellRing,
-  Clock,
   Download,
   FileText,
   QrCode,
-  ShieldCheck,
   Smartphone,
 } from "lucide-react";
-import { appScreenshots } from "@/config/screenshots";
-import { POST_ADHAN_DUAA } from "@/data/islamic-data";
+import { siteConfig } from "@/config/site";
 import { buildTrackedDownloadPath } from "@/lib/download-url";
 import { ReleaseDownloadInfo } from "@/lib/github-release";
 import { HomeMessages, Locale } from "@/lib/i18n";
 import {
-  BreathingRosette,
   ManuscriptCorners,
   OctagramPatternOverlay,
   RubElHizbMark,
   SANCTUARY_PRIMARY_CTA,
   SANCTUARY_SECONDARY_BTN,
 } from "./GeometricMotifs";
+import { HeroInteractivePhone } from "./HeroInteractivePhone";
 import { useLandingState } from "./LandingStateProvider";
 
 const QrCodeBox = dynamic(
@@ -80,7 +75,7 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="scroll-mt-28 relative overflow-hidden border-b border-[var(--sanctuary-border)] bg-gradient-to-b from-[#07100D] via-[#0B1713] to-[#07100D] py-14 sm:py-20 lg:py-24"
+      className="sanctuary-hero-section scroll-mt-24 relative overflow-hidden border-b border-[var(--sanctuary-border)] bg-gradient-to-b from-[#07100D] via-[#0B1713] to-[#07100D]"
     >
       <div className="text-[#2A8772]">
         <OctagramPatternOverlay />
@@ -92,43 +87,43 @@ export function HeroSection({
         className="pointer-events-none absolute -top-32 left-1/2 h-96 w-[640px] -translate-x-1/2 rounded-full bg-[#1B5E4F]/20 blur-3xl"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+      <div className="sanctuary-container relative grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
         <div className="lg:col-span-7">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D8B467]/35 bg-[#0D1915] px-4 py-1.5 text-xs font-semibold text-[#E0B866]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D8B467]/35 bg-[#0D1915] px-3.5 py-1.5 text-[11px] font-semibold text-[#E0B866] sm:text-xs">
             <RubElHizbMark className="h-3.5 w-3.5 text-[#E0B866]" />
             <span>{t.waqfBadge}</span>
           </div>
 
-          <div className="relative mb-6 rounded-2xl border border-[#D8B467]/30 bg-[#0D1915]/90 px-6 py-4 backdrop-blur-xs">
+          <div className="relative mb-5 rounded-2xl border border-[#D8B467]/30 bg-[#0D1915]/90 px-4 py-3.5 backdrop-blur-xs sm:px-6 sm:py-4">
             <ManuscriptCorners />
             <p
               dir="rtl"
-              className="font-sacred text-xl leading-relaxed text-[#F2EFE9] sm:text-2xl"
+              className="font-sacred text-lg leading-relaxed text-[#F2EFE9] sm:text-xl xl:text-2xl"
             >
               {t.verse}
             </p>
-            <p className="mt-1 text-xs font-medium text-[#D8B467]">
+            <p className="mt-1 text-[11px] font-medium text-[#D8B467] sm:text-xs">
               [ {t.verseSource} ]
             </p>
           </div>
 
-          <h1 className="font-sacred text-3xl leading-[1.34] font-bold tracking-normal text-[#F4EFE4] sm:text-5xl sm:leading-[1.26]">
+          <h1 className="font-sacred text-[clamp(1.75rem,3.1vw,3.1rem)] leading-[1.28] font-bold tracking-normal text-[#F4EFE4]">
             {t.title}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#92A49B] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#92A49B] sm:text-base xl:text-lg">
             {t.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <a
               href={trackedDownloadHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={ctx?.incrementDownloadCount}
-              className={`inline-flex min-h-14 items-center gap-3 rounded-2xl px-6 py-3.5 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_PRIMARY_CTA}`}
+              className={`inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-2xl px-5 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-14 sm:w-auto sm:justify-start sm:px-6 sm:py-3.5 ${SANCTUARY_PRIMARY_CTA}`}
             >
-              <Download className="h-5 w-5 text-[#F2D184]" />
+              <Download className="h-5 w-5 shrink-0 text-[#F2D184]" />
               <div className="text-start">
                 <span className="block">
                   {release.hasDirectApk ? t.downloadApk : t.releaseFallback}
@@ -147,7 +142,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={ctx?.openReleaseNotes}
-              className={`inline-flex min-h-14 items-center gap-2 rounded-2xl px-4 py-3.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_SECONDARY_BTN}`}
+              className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-14 sm:flex-none sm:py-3.5 ${SANCTUARY_SECONDARY_BTN}`}
             >
               <FileText className="h-4 w-4 text-[#D8B467]" />
               <span>{t.whatsNew}</span>
@@ -157,7 +152,7 @@ export function HeroSection({
               type="button"
               onClick={() => setShowQr((prev) => !prev)}
               aria-expanded={showQr}
-              className={`inline-flex min-h-14 items-center gap-2 rounded-2xl px-4 py-3.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] ${SANCTUARY_SECONDARY_BTN}`}
+              className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:min-h-14 sm:flex-none sm:py-3.5 ${SANCTUARY_SECONDARY_BTN}`}
             >
               <QrCode className="h-4 w-4 text-[#D8B467]" />
               <span>{t.scanQr}</span>
@@ -201,82 +196,13 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Layered Architectural Mihrab Composition */}
-        <div className="relative lg:col-span-5">
-          <div className="relative mx-auto max-w-[340px]">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-x-6 -top-6 bottom-6 rounded-t-full border border-[#D8B467]/25 bg-gradient-to-b from-[#D8B467]/10 to-transparent"
-            />
-
-            <div className="relative overflow-hidden rounded-[38px] border-[6px] border-[#162721] bg-gradient-to-b from-[#07141A] via-[#0D2530] to-[#143B4A] p-5 text-white shadow-2xl">
-              <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-white/20" />
-
-              {appScreenshots.heroLockscreen ? (
-                <Image
-                  src={appScreenshots.heroLockscreen}
-                  alt={t.floatingLockOk}
-                  width={300}
-                  height={620}
-                  priority
-                  className="h-auto w-full rounded-2xl object-cover"
-                />
-              ) : (
-                <div className="flex flex-col items-center text-center">
-                  <span className="rounded-full border border-[#E0B866]/35 bg-white/10 px-3 py-1 text-[10px] font-semibold">
-                    {t.mockup.fajrStatus}
-                  </span>
-
-                  <div className="my-1 scale-90">
-                    <BreathingRosette isPlaying />
-                  </div>
-
-                  <p className="font-sacred text-2xl font-bold text-[#FBF7EE]">
-                    {t.mockup.fajrTitle}
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#E0B866]">
-                    {t.mockup.muezzinName}
-                  </p>
-
-                  <div className="mt-4 w-full rounded-2xl border border-[#E0B866]/25 bg-white/5 p-3 text-center">
-                    <p
-                      dir="rtl"
-                      className="font-sacred text-xs leading-[1.9] text-[#FBF7EE]/90"
-                    >
-                      {POST_ADHAN_DUAA}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 w-full rounded-full bg-[#B91C1C] py-2.5 text-xs font-bold text-white">
-                    {t.mockup.stopAdhan}
-                  </div>
-                  <div className="mt-2 grid w-full grid-cols-2 gap-2 text-[10px] font-semibold text-white/90">
-                    <span className="rounded-full border border-white/15 bg-white/5 py-1.5">
-                      {t.mockup.qiblaBtn}
-                    </span>
-                    <span className="rounded-full border border-white/15 bg-white/5 py-1.5">
-                      {t.mockup.openAppBtn}
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="absolute -start-4 top-14 hidden items-center gap-2 rounded-2xl border border-[#D8B467]/40 bg-[#12231D]/95 px-3.5 py-2 text-xs font-bold text-[#F2EFE9] shadow-lg backdrop-blur-md sm:flex">
-              <Clock className="h-4 w-4 text-[#E0B866]" />
-              <span>{t.floatingNextPrayer}</span>
-            </div>
-
-            <div className="absolute -end-4 bottom-16 hidden items-center gap-2 rounded-2xl border border-[#E0B866]/40 bg-[#0F2620]/95 px-3.5 py-2 text-xs font-bold text-[#FBF7EE] shadow-lg backdrop-blur-md sm:flex">
-              <BellRing className="h-3.5 w-3.5 text-[#E0B866]" />
-              <span>{t.floatingLockOk}</span>
-            </div>
-
-            <div className="absolute -bottom-3 start-6 hidden items-center gap-1.5 rounded-full border border-[#D8B467]/30 bg-[#0D1915] px-3 py-1 text-[11px] font-semibold text-[#E0B866] shadow-md sm:inline-flex">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#D8B467]" />
-              <span>{t.mockup.nativeBadge}</span>
-            </div>
-          </div>
+        {/* Full-Height Interactive Smartphone Showcase (Responsive Across All Viewports) */}
+        <div className="sanctuary-hero-phone-fit relative flex justify-center lg:col-span-5">
+          <HeroInteractivePhone
+            brandName={isAr ? siteConfig.appNameAr : siteConfig.appNameEn}
+            messages={t.mockup}
+            lockscreenAlt={t.floatingLockOk}
+          />
         </div>
       </div>
     </section>

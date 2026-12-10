@@ -37,18 +37,18 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "/images/app_logo.png",
-          width: 512,
-          height: 512,
+          url: resolved === "en" ? "/en/opengraph-image" : "/opengraph-image",
+          width: 1200,
+          height: 630,
           alt: common.seo.siteName,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: common.seo.siteName,
       description: common.seo.ogDescription,
-      images: ["/images/app_logo.png"],
+      images: [resolved === "en" ? "/en/opengraph-image" : "/opengraph-image"],
     },
   };
 }
