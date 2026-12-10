@@ -1,7 +1,18 @@
 {
   "seo": {
-    "title": "Noorak — Prayer Times, Native Adhan & Quran",
-    "description": "Offline astronomical prayer times, native lockscreen Adhan engine, morning & evening Azkar, and the complete Uthmani Quran — open-source Sadaqah Jariyah."
+    "title": "Noorak — Prayer Times, Native Adhan, Quran & Hadith (Ad-Free)",
+    "description": "Offline Islamic companion: astronomical prayer times, native lockscreen Adhan that never cuts off, 114-Surah Uthmani Quran, 16,674 Hadiths, and Azkar with zero ads.",
+    "keywords": [
+      "Noorak Islamic app",
+      "offline prayer times Adhan",
+      "ad-free Muslim app",
+      "lockscreen Adhan engine",
+      "Uthmani Quran offline",
+      "Prophet Muhammad Hadith",
+      "Salawat reminder app",
+      "Morning Evening Azkar",
+      "Sadaqah Jariyah app"
+    ]
   },
   "sectionRail": {
     "navLabel": "Page sections navigation",
@@ -495,6 +506,18 @@
       {
         "q": "Do Quran verses and Azkar stay in Arabic in English mode?",
         "a": "Always. All UI labels adapt to English while sacred Quranic and Prophetic texts remain in their authentic Arabic script."
+      },
+      {
+        "q": "Where are the 16,674 Hadiths sourced from, and is there a Salawat reminder?",
+        "a": "Noorak bundles 16,674 classical Hadiths (including Sahih al-Bukhari, Sahih Muslim, Nawawi's 40, and Riyad al-Salihin) in a local Drift SQLite database with instant FTS5 search, plus a periodic 'Salli Ala Muhammad ﷺ' (+1) reminder with configurable Quiet Hours."
+      },
+      {
+        "q": "Which prayer calculation methods, Qibla, and Hijri adjustments are supported?",
+        "a": "Times are computed locally using adhan2 astronomy with standard authorities (Egyptian General Authority, Umm Al-Qura, Muslim World League, ISNA, etc.), paired with a haptic Qibla compass and a full Hijri calendar with ±4 days crescent offset."
+      },
+      {
+        "q": "Does Noorak include Ramadan tools, Eid Takbeerat, and daily Azkar offline?",
+        "a": "Yes. Beyond daily prayers and Morning/Evening/Sleep/Wake Azkar synced two-way with the lockscreen, Noorak provides Ramadan Imsakiyah & Suhoor/Taraweeh alerts, Makkah Eid Takbeerat, tactile Tasbeeh, and Zakat calculation offline with zero ads."
       }
     ]
   },

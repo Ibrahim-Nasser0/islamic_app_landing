@@ -1,8 +1,16 @@
 {
   "seo": {
-    "title": "About Noorak — Open-Source Sadaqah Jariyah",
-    "description": "Learn about Noorak’s mission, authentic Islamic texts, offline astronomical prayer math, and native lockscreen Adhan engine with zero ads."
+    "title": "About Noorak — Open-Source Sadaqah Jariyah & Authentic Sources",
+    "description": "Explore Noorak's non-commercial mission, verified Islamic sources (Uthmani Quran, 16,674 Hadiths from Bukhari & Muslim), and native lockscreen Adhan architecture.",
+    "keywords": [
+      "about Noorak app",
+      "open source Islamic app",
+      "Sadaqah Jariyah software",
+      "authentic Hadith and Quran app",
+      "zero-ad prayer app ethics"
+    ]
   },
+  "lastUpdated": "Last updated: December 2026",
   "headerSubtitle": "About Noorak",
   "backHome": "Back to Home",
   "eyebrow": "Open-Source Sadaqah Jariyah • Non-Commercial",

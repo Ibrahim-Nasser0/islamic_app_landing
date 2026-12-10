@@ -184,6 +184,26 @@ export function HeroSection({
                   : t.storesSoon}
               </span>
             </div>
+            {siteConfig.googlePlayUrl && (
+              <a
+                href={siteConfig.googlePlayUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/35 bg-[#0D1915] px-3 py-1 text-[11px] font-bold text-[#F5DFA4] transition-colors hover:border-[#D8B467]/65"
+              >
+                Google Play
+              </a>
+            )}
+            {siteConfig.appStoreUrl && (
+              <a
+                href={siteConfig.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/35 bg-[#0D1915] px-3 py-1 text-[11px] font-bold text-[#F5DFA4] transition-colors hover:border-[#D8B467]/65"
+              >
+                App Store
+              </a>
+            )}
             {downloadCount > 0 && (
               <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B467]/30 bg-[#0D1915] px-3 py-1 text-[11px] font-semibold text-[#E5C67E]">
                 <Download className="h-3 w-3 text-[#D8B467]" />

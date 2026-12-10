@@ -9,7 +9,12 @@ import {
   Heart,
   MapPin,
 } from "lucide-react";
-import { buildLocalizedPath, HomeMessages, Locale } from "@/lib/i18n";
+import {
+  buildLocalizedPath,
+  CommonMessages,
+  HomeMessages,
+  Locale,
+} from "@/lib/i18n";
 import {
   EqualizerBars,
   ManuscriptCorners,
@@ -30,9 +35,11 @@ const CARD_ICONS = {
 export function FeaturesBento({
   locale,
   section,
+  topicLinks,
 }: {
   locale: Locale;
   section: HomeMessages["featuresSection"];
+  topicLinks?: CommonMessages["footer"]["topicLinks"];
 }) {
   const ArrowIcon = locale === "ar" ? ArrowLeft : ArrowRight;
   return (
@@ -111,7 +118,7 @@ export function FeaturesBento({
         })}
       </div>
 
-      <div className="mt-8 flex justify-center">
+      <div className="mt-8 flex flex-col items-center gap-4">
         <Link
           href={buildLocalizedPath(locale, "/features")}
           className={`inline-flex min-h-12 items-center gap-2 rounded-2xl px-6 py-3 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467] sm:text-sm ${SANCTUARY_SECONDARY_BTN}`}
@@ -119,6 +126,29 @@ export function FeaturesBento({
           <span>{section.exploreAllCta}</span>
           <ArrowIcon className="h-4 w-4 text-[#D8B467]" />
         </Link>
+
+        {topicLinks && (
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Link
+              href={buildLocalizedPath(locale, "/prayer-times-adhan")}
+              className="rounded-full border border-[#D8B467]/20 bg-[#0D1915] px-3.5 py-1.5 text-xs font-medium text-[#A9BBB2] transition-colors hover:border-[#D8B467]/45 hover:text-[#F6E2A8]"
+            >
+              {topicLinks.prayer}
+            </Link>
+            <Link
+              href={buildLocalizedPath(locale, "/hadith-prophetic-sunnah")}
+              className="rounded-full border border-[#D8B467]/20 bg-[#0D1915] px-3.5 py-1.5 text-xs font-medium text-[#A9BBB2] transition-colors hover:border-[#D8B467]/45 hover:text-[#F6E2A8]"
+            >
+              {topicLinks.hadith}
+            </Link>
+            <Link
+              href={buildLocalizedPath(locale, "/quran-islamic-tools")}
+              className="rounded-full border border-[#D8B467]/20 bg-[#0D1915] px-3.5 py-1.5 text-xs font-medium text-[#A9BBB2] transition-colors hover:border-[#D8B467]/45 hover:text-[#F6E2A8]"
+            >
+              {topicLinks.quran}
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

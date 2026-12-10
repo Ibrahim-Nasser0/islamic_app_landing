@@ -47,6 +47,7 @@ export async function generateMetadata({
     title: home.seo.title,
     description: home.seo.description,
     siteName: common.seo.siteName,
+    keywords: home.seo.keywords,
   });
 }
 
@@ -100,7 +101,11 @@ export default async function LocalizedHomePage({
           />
           <TrustStrip items={home.trust} />
           <GoldHairlineDivider />
-          <FeaturesBento locale={locale} section={home.featuresSection} />
+          <FeaturesBento
+            locale={locale}
+            section={home.featuresSection}
+            topicLinks={common.footer.topicLinks}
+          />
           <InteractiveLockscreenShowcase
             locale={locale}
             messages={home.spotlight}

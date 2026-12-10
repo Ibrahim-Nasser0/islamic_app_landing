@@ -27,6 +27,8 @@ export async function generateMetadata({
     title: guide.seo.title,
     description: guide.seo.description,
     siteName: common.seo.siteName,
+    keywords: guide.seo.keywords,
+    ogType: "article",
   });
 }
 
@@ -53,6 +55,20 @@ export default async function GuidePage({
     pageType: "TechArticle",
     homeLabel: common.nav.home,
     pageLabel: common.nav.guide,
+    howTo: {
+      name: guide.title,
+      description: guide.subtitle,
+      steps: [
+        ...guide.checklistSection.items.map((item) => ({
+          name: item.title,
+          text: item.desc,
+        })),
+        ...guide.brandsSection.brands.slice(0, 4).map((brand) => ({
+          name: `${brand.brand} (${brand.osName})`,
+          text: brand.steps.join(" "),
+        })),
+      ],
+    },
   });
 
   return (

@@ -5,6 +5,7 @@ import type featuresAr from "@/locales/ar/features.json";
 import type guideAr from "@/locales/ar/guide.json";
 import type homeAr from "@/locales/ar/home.json";
 import type privacyAr from "@/locales/ar/privacy.json";
+import type topicsAr from "@/locales/ar/topics.json";
 
 export const SUPPORTED_LOCALES = ["ar", "en"] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
@@ -17,6 +18,8 @@ export type FeaturesMessages = typeof featuresAr;
 export type AboutMessages = typeof aboutAr;
 export type GuideMessages = typeof guideAr;
 export type PrivacyMessages = typeof privacyAr;
+export type TopicsMessages = typeof topicsAr;
+export type TopicHubId = keyof TopicsMessages["hubs"];
 export type AdminMessages = typeof adminAr;
 
 export function isValidLocale(value: string | undefined | null): value is Locale {
@@ -52,6 +55,10 @@ const loaders = {
     ar: () => import("@/locales/ar/privacy.json").then((m) => m.default as PrivacyMessages),
     en: () => import("@/locales/en/privacy.json").then((m) => m.default as PrivacyMessages),
   },
+  topics: {
+    ar: () => import("@/locales/ar/topics.json").then((m) => m.default as TopicsMessages),
+    en: () => import("@/locales/en/topics.json").then((m) => m.default as TopicsMessages),
+  },
   admin: {
     ar: () => import("@/locales/ar/admin.json").then((m) => m.default as AdminMessages),
     en: () => import("@/locales/en/admin.json").then((m) => m.default as AdminMessages),
@@ -80,6 +87,10 @@ export async function getGuideMessages(locale: Locale): Promise<GuideMessages> {
 
 export async function getPrivacyMessages(locale: Locale): Promise<PrivacyMessages> {
   return loaders.privacy[locale]();
+}
+
+export async function getTopicsMessages(locale: Locale): Promise<TopicsMessages> {
+  return loaders.topics[locale]();
 }
 
 export async function getAdminMessages(locale: Locale): Promise<AdminMessages> {

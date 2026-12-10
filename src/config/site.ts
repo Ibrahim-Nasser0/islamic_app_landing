@@ -12,8 +12,29 @@ export const siteConfig = {
   get githubAllReleasesUrl() {
     return `https://github.com/${this.githubOwner}/${this.githubRepo}/releases`;
   },
-  defaultVersion: "v1.0.0",
+  defaultVersion: "v1.1.0",
   minAndroidVersion: "Android 8.0+",
+  contentLastUpdatedIso: "2026-12-10",
+  androidPackageId: process.env.NEXT_PUBLIC_ANDROID_PACKAGE_ID?.trim() || null,
+  androidSha256Fingerprints: (process.env.ANDROID_SHA256_CERT_FINGERPRINTS || "")
+    .split(",")
+    .map((fp) => fp.trim())
+    .filter(Boolean),
+  iosAppStoreId: process.env.NEXT_PUBLIC_IOS_APP_ID?.trim() || null,
+  iosBundleId: process.env.NEXT_PUBLIC_IOS_BUNDLE_ID?.trim() || null,
+  iosTeamId: process.env.IOS_TEAM_ID?.trim() || null,
+  googleSiteVerification:
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || null,
+  get googlePlayUrl() {
+    return this.androidPackageId
+      ? `https://play.google.com/store/apps/details?id=${this.androidPackageId}`
+      : null;
+  },
+  get appStoreUrl() {
+    return this.iosAppStoreId
+      ? `https://apps.apple.com/app/id${this.iosAppStoreId}`
+      : null;
+  },
   get siteUrl() {
     const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
     if (explicit) return explicit.replace(/\/+$/, "");

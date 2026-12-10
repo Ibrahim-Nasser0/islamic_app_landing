@@ -1,8 +1,17 @@
 {
   "seo": {
-    "title": "All 15 Features of Noorak — Offline, Ad-Free Islamic Companion",
-    "description": "Explore all 15 features inside Noorak: Infinite native lockscreen Adhan engine, Post-Prayer Check-In, Worship Dashboard, 16,674 offline Hadiths (FTS5), Uthmani Quran & Daily Wird, Ramadan & Eid tools — 100% ad-free."
+    "title": "All 15 Features of Noorak — Offline Adhan, Quran & Hadith App",
+    "description": "Explore Noorak's 15 offline worship features: native lockscreen Adhan, Post-Prayer Check-In, Uthmani Quran, 16,674 Hadiths FTS5, Salawat reminder, Ramadan, Hijri, and Zakat with zero ads.",
+    "keywords": [
+      "Noorak features",
+      "offline Hadith FTS5 app",
+      "Post-Prayer Check-In Adhan",
+      "Salawat reminder app",
+      "lockscreen Azkar sync",
+      "Ramadan Eid Islamic app features"
+    ]
   },
+  "lastUpdated": "Last updated: December 2026",
   "eyebrow": "Complete Capabilities • 15 Integrated Features",
   "title": "Everything for your daily worship — in one serene sanctuary",
   "subtitle": "Every feature in Noorak is engineered offline-first with nocturnal calm, zero ads, and zero behavioral tracking.",
@@ -267,6 +276,12 @@
         "zad": "Open-source codebase with SHA-256 checksums for every APK"
       }
     ]
+  },
+  "topicHubs": {
+    "eyebrow": "Focused Topic Guides",
+    "title": "Explore each Islamic pillar in dedicated depth",
+    "subtitle": "Dive into astronomical timings, verified Prophetic Hadith collections, or Quran & seasonal worship guides:",
+    "exploreLabel": "Read Deep-Dive Guide"
   },
   "closingCta": {
     "title": "Ready for a calm, ad-free worship sanctuary?",

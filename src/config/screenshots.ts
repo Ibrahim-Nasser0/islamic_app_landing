@@ -9,3 +9,12 @@ export const appScreenshots = {
   mosquesTour: null as string | null,    // e.g. "/screenshots/nearby_mosques.png"
   hadithTour: null as string | null,     // e.g. "/screenshots/azkar_hadith.png"
 };
+
+/**
+ * Returns non-null configured screenshot paths (used for JSON-LD app schema).
+ */
+export function getConfiguredScreenshotPaths(): string[] {
+  return Object.values(appScreenshots).filter(
+    (value): value is string => typeof value === "string" && value.trim().length > 0
+  );
+}

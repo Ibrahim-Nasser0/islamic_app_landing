@@ -27,6 +27,7 @@ export async function generateMetadata({
     title: privacy.seo.title,
     description: privacy.seo.description,
     siteName: common.seo.siteName,
+    keywords: privacy.seo.keywords,
   });
 }
 

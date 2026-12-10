@@ -72,6 +72,9 @@ export function AboutPageView({
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#92A49B] sm:text-base">
               {t.subtitle}
             </p>
+            <p className="mt-3 text-xs font-medium text-[#D8B467]/85">
+              {t.lastUpdated}
+            </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2.5">
               {t.badges.map((badge) => (

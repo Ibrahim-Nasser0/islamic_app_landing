@@ -3,6 +3,11 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  APPLE_APP_STORE_LISTINGS,
+  GOOGLE_PLAY_LISTINGS,
+  validateAsoMetadata,
+} from "../src/config/aso.ts";
+import {
   buildLocalizedPath,
   isValidLocale,
   switchLocaleInPath,
@@ -119,6 +124,7 @@ test("Modular Locale Files Completeness (src/locales/ar vs src/locales/en)", asy
     assert.ok(arFiles.includes("about.json"));
     assert.ok(arFiles.includes("guide.json"));
     assert.ok(arFiles.includes("privacy.json"));
+    assert.ok(arFiles.includes("topics.json"));
     assert.ok(arFiles.includes("admin.json"));
   });
 
@@ -169,9 +175,36 @@ test("Domain-Specific Localization Rules", async (t) => {
     }
   });
 
-  await t.test("FAQ items contain at least 5 Q&A pairs", () => {
-    assert.ok(homeAr.faqSection.items.length >= 5);
+  await t.test("FAQ items contain at least 8 Q&A pairs covering core topics", () => {
+    assert.ok(homeAr.faqSection.items.length >= 8);
     assert.equal(homeAr.faqSection.items.length, homeEn.faqSection.items.length);
+  });
+
+  await t.test("topics hubs cover prayer, hadith, and quran cleanly in AR & EN", () => {
+    const topicsAr = readJson("ar", "topics") as {
+      hubs: Record<
+        string,
+        {
+          slug: string;
+          seo: { keywords: string[] };
+          highlights: unknown[];
+          table: { rows: unknown[] };
+          faqSection: { items: unknown[] };
+        }
+      >;
+    };
+    const topicsEn = readJson("en", "topics") as typeof topicsAr;
+
+    for (const id of ["prayer", "hadith", "quran"]) {
+      const arHub = topicsAr.hubs[id];
+      const enHub = topicsEn.hubs[id];
+      assert.ok(arHub && enHub, `Missing topic hub "${id}"`);
+      assert.equal(arHub.slug, enHub.slug);
+      assert.ok(arHub.seo.keywords.length >= 5);
+      assert.equal(arHub.highlights.length, 4);
+      assert.ok(arHub.table.rows.length >= 4);
+      assert.equal(arHub.faqSection.items.length, 4);
+    }
   });
 
   await t.test("features catalog contains all 15 symmetric AR/EN items", () => {
@@ -222,5 +255,45 @@ test("i18n Path & Locale Helpers", async (t) => {
     assert.equal(switchLocaleInPath("/guide", "en"), "/en/guide");
     assert.equal(switchLocaleInPath("/en", "ar"), "/");
     assert.equal(switchLocaleInPath("/en/privacy", "ar"), "/privacy");
+    assert.equal(
+      switchLocaleInPath("/prayer-times-adhan", "en"),
+      "/en/prayer-times-adhan"
+    );
+    assert.equal(
+      switchLocaleInPath("/en/hadith-prophetic-sunnah", "ar"),
+      "/hadith-prophetic-sunnah"
+    );
+    assert.equal(
+      switchLocaleInPath("/quran-islamic-tools", "en"),
+      "/en/quran-islamic-tools"
+    );
+  });
+});
+
+test("ASO Metadata Store Limits & Compliance", async (t) => {
+  await t.test("Play Store and App Store character caps pass", () => {
+    const result = validateAsoMetadata();
+    assert.equal(result.valid, true, result.errors.join("; "));
+    assert.ok(GOOGLE_PLAY_LISTINGS.ar.title.length <= 30);
+    assert.ok(GOOGLE_PLAY_LISTINGS.en.title.length <= 30);
+    assert.ok(GOOGLE_PLAY_LISTINGS.ar.shortDescription.length <= 80);
+    assert.ok(GOOGLE_PLAY_LISTINGS.en.shortDescription.length <= 80);
+    assert.ok(APPLE_APP_STORE_LISTINGS.ar.name.length <= 30);
+    assert.ok(APPLE_APP_STORE_LISTINGS.ar.subtitle.length <= 30);
+    assert.ok(APPLE_APP_STORE_LISTINGS.ar.keywords.length <= 100);
+    assert.ok(APPLE_APP_STORE_LISTINGS.en.keywords.length <= 100);
+  });
+
+  await t.test("Apple iOS keywords contain no duplicates inside keywords field", () => {
+    for (const lang of ["ar", "en"] as const) {
+      const tokens = APPLE_APP_STORE_LISTINGS[lang].keywords
+        .split(",")
+        .map((k) => k.trim().toLowerCase());
+      assert.equal(
+        new Set(tokens).size,
+        tokens.length,
+        `Duplicate keyword token found in iOS ${lang} keywords`
+      );
+    }
   });
 });

@@ -1,0 +1,361 @@
+{
+  "breadcrumbFeatures": "Features",
+  "lastUpdated": "Last updated: December 2026",
+  "specsEyebrow": "Verified Technical & Scholarly Summary",
+  "specsTitle": "Specifications & Offline Capabilities",
+  "relatedEyebrow": "Explore Noorak Hubs",
+  "relatedTitle": "Dive deeper into every pillar of the Sanctuary",
+  "downloadCta": "Download Noorak (Free APK)",
+  "featuresCta": "All 15 Features",
+  "guideCta": "Phone Adhan Setup Guide",
+  "hubs": {
+    "prayer": {
+      "slug": "/prayer-times-adhan",
+      "shortLabel": "Prayer Times, Adhan & Qibla",
+      "shortDesc": "Offline astronomical math, infinite lockscreen Adhan engine, Post-Prayer Check-In, and Qibla compass.",
+      "seo": {
+        "title": "Offline Prayer Times, Lockscreen Adhan & Qibla Compass — Noorak",
+        "description": "Accurate offline astronomical prayer times, infinite native lockscreen Adhan that never cuts off, spoken pre-Adhan reminders, Post-Prayer Check-In, Qibla, and Nearby Mosques.",
+        "keywords": [
+          "offline prayer times app",
+          "native lockscreen Adhan",
+          "Adhan not ringing Android fix",
+          "Qibla compass offline",
+          "Post-Prayer Check-In",
+          "spoken pre-Adhan alert",
+          "nearby mosques OpenStreetMap",
+          "ad-free Salah app"
+        ]
+      },
+      "eyebrow": "Pillar 01 • Prayer & Lockscreen Adhan",
+      "title": "Offline Astronomical Prayer Times & Unbreakable Native Lockscreen Adhan",
+      "subtitle": "Noorak computes accurate daily prayer timings locally on your device and runs a dedicated native alarm and audio service so the Adhan completes even with your screen locked or app closed.",
+      "highlights": [
+        {
+          "metric": "∞",
+          "title": "Self-Replenishing Native Adhan Engine",
+          "desc": "Calculates rolling 14-day prayer schedules natively via adhan2 + AlarmManager.setAlarmClock on Android (and IosPrayerCalculator + BGTaskScheduler on iOS) even if you do not open the app for weeks.",
+          "points": [
+            "Authentic Muezzin voices: Makkah Sanctuary, Sheikh Abdulbasit, and Sheikh Al-Afasy.",
+            "Protected AudioAttributes.USAGE_ALARM channel unaffected by muted media volume.",
+            "Auto-reschedules seamlessly after phone reboots or timezone shifts."
+          ]
+        },
+        {
+          "metric": "✓",
+          "title": "Post-Prayer Check-In ('Prayed ✓') & Smart Suppression",
+          "desc": "A gentle follow-up alert after each prayer (configurable 5 to 120 minutes) lets you record your prayer in one tap from the notification shade.",
+          "points": [
+            "'Prayed ✓' records the prayer idempotently into Worship Stats and streaks.",
+            "Smart Suppression automatically silences the alert if you already logged the prayer.",
+            "Pre-Adhan voice alerts (5 / 10 / 15 min) announce the upcoming prayer or play a soft chime."
+          ]
+        },
+        {
+          "metric": "🧭",
+          "title": "Tactile Qibla Compass & On-Demand Nearby Mosques",
+          "desc": "Align toward the Kaaba offline via device magnetometers, and locate nearby mosques while traveling using strictly on-demand OpenStreetMap layers.",
+          "points": [
+            "Subtle haptic snap confirmation when aligned precisely toward Makkah.",
+            "Flexible search radius rings (1km, 3km, 5km) with swipeable floating cards and list view.",
+            "Zero background GPS logging or movement history tracking."
+          ]
+        },
+        {
+          "metric": "⚙️",
+          "title": "Global Calculation Authorities & OEM Battery Guide",
+          "desc": "Supports major Islamic astronomical standards including the Egyptian General Authority, Umm Al-Qura, Muslim World League, and ISNA alongside an in-app diagnostics sheet.",
+          "points": [
+            "Built-in Permissions Checklist verifying Exact Alarms and Unrestricted Battery status.",
+            "Tailored setup walkthroughs for Xiaomi, Samsung, Honor, Huawei, Oppo, Vivo, and Pixel.",
+            "10-second lockscreen Adhan self-test straight from app settings."
+          ]
+        }
+      ],
+      "table": {
+        "colFeature": "Component / Capability",
+        "colSpec": "Verified Specification in Noorak",
+        "colOffline": "Offline Availability",
+        "rows": [
+          {
+            "feature": "Astronomical prayer math",
+            "spec": "Local adhan2 calculations with major global authorities and juristic methods",
+            "offline": "100% On-Device"
+          },
+          {
+            "feature": "Lockscreen Adhan playback",
+            "spec": "AlarmClock + Foreground MediaPlayback Service + Native Kotlin overlay (~12MB)",
+            "offline": "100% On-Device"
+          },
+          {
+            "feature": "Pre-Adhan & Check-In alerts",
+            "spec": "Spoken prayer-name preparation (5–15m) + 'Prayed ✓' follow-up (5–120m)",
+            "offline": "100% On-Device"
+          },
+          {
+            "feature": "Qibla bearing & distance",
+            "spec": "Hardware magnetometer compass with great-circle math & haptic snap",
+            "offline": "100% On-Device"
+          },
+          {
+            "feature": "Nearby Mosques finder",
+            "spec": "OpenStreetMap / Overpass radius (1–5km) loaded strictly when screen opens",
+            "offline": "Online on demand only"
+          }
+        ]
+      },
+      "faqSection": {
+        "eyebrow": "Prayer & Adhan FAQ",
+        "title": "Common questions about timings and lockscreen Adhan",
+        "items": [
+          {
+            "q": "Will Adhan keep working if I do not open Noorak for weeks?",
+            "a": "Yes. The native engine self-replenishes 14 days ahead automatically in the background once Unrestricted Battery and Exact Alarms permissions are granted."
+          },
+          {
+            "q": "How do I prevent Xiaomi, Samsung, or Honor phones from silencing Fajr?",
+            "a": "Follow the quick brand checklist on our Phone Setup Guide (/en/guide) once to whitelist Autostart, Unrestricted Battery, and Show on Lock Screen."
+          },
+          {
+            "q": "How do Pre-Adhan spoken alerts and Post-Prayer Check-Ins interact?",
+            "a": "Pre-Adhan prepares you 5–15 minutes before Adhan with an Arabic prayer announcement or chime; Post-Prayer Check-In follows up 5–120 minutes after Adhan unless you already logged the prayer."
+          },
+          {
+            "q": "Does Noorak track my GPS location in the background?",
+            "a": "Never. Your coordinates remain locally on your phone solely for astronomical timings and Qibla calculations, with zero tracking servers."
+          }
+        ]
+      }
+    },
+    "hadith": {
+      "slug": "/hadith-prophetic-sunnah",
+      "shortLabel": "Prophet ﷺ Hadith, Salawat & Azkar",
+      "shortDesc": "16,674 offline Hadiths (FTS5) from Bukhari & Muslim, Salawat (+1) reminder, and Hisn al-Muslim Azkar.",
+      "seo": {
+        "title": "16,674 Prophet ﷺ Hadiths (FTS5), Salawat & Daily Azkar — Noorak",
+        "description": "Search 16,674 authentic Prophetic Hadiths offline with instant FTS5 across Bukhari & Muslim, send Salawat with a gentle periodic reminder (+1), and sync lockscreen Azkar.",
+        "keywords": [
+          "Prophet Muhammad Hadith app",
+          "16674 Hadiths offline FTS5",
+          "Sahih Bukhari Muslim app",
+          "Salawat upon Prophet reminder",
+          "Salli Ala Muhammad notification",
+          "Morning Evening Azkar app",
+          "Hisn al Muslim offline",
+          "Islamic Duas and Tasbeeh"
+        ]
+      },
+      "eyebrow": "Pillar 02 • Prophetic Sunnah & Daily Dhikr",
+      "title": "16,674 Offline Prophetic Hadiths, Salawat Reminders & Synchronized Azkar",
+      "subtitle": "Keep Prophetic wisdom and daily remembrance close with an offline Drift SQLite library of 16,674 Hadiths powered by FTS5 search, periodic Salawat upon Muhammad ﷺ reminders, and lockscreen-synced Azkar.",
+      "highlights": [
+        {
+          "metric": "16,674",
+          "title": "Offline Hadith Encyclopedia with FTS5 Search",
+          "desc": "An independent local Drift SQLite database indexing 16,674 authentic Hadiths across classical works including Sahih al-Bukhari, Sahih Muslim, Nawawi's 40, and Riyad al-Salihin.",
+          "points": [
+            "Arabic diacritic-normalized full-text search returns matches in milliseconds.",
+            "Daily curated Hadith card on Home plus structured browsing by collection.",
+            "One-tap copy and share alongside classical scholarly citations."
+          ]
+        },
+        {
+          "metric": "ﷺ",
+          "title": "'Salli Ala Muhammad ﷺ' Periodic Salawat & (+1) Log",
+          "desc": "A calm periodic reminder encouraging frequent Salawat upon the Prophet ﷺ with custom quiet hours and a direct (+1) notification action.",
+          "points": [
+            "Configurable Quiet Hours prevent alerts during overnight sleep.",
+            "Log Salawat straight from notifications or inside the Worship Dashboard.",
+            "All Dhikr counts stay privately stored on your phone."
+          ]
+        },
+        {
+          "metric": "📿",
+          "title": "Morning, Evening, Sleep & Wake Azkar (Two-Way Sync)",
+          "desc": "Time-aware Azkar automatically surface the right set on Home — with clearly separated Sleep and Waking-Up Azkar alongside Post-Prayer supplications.",
+          "points": [
+            "Two-way sync between the native lockscreen counter and main app.",
+            "Includes scholarly virtues, repeat counts, and authentic Prophetic script.",
+            "Categorized Quranic and Prophetic Duas library with instant Favorites."
+          ]
+        },
+        {
+          "metric": "33/100",
+          "title": "Tactile Smart Tasbeeh (Free & Wird Modes)",
+          "desc": "Calming nocturnal Tasbeeh with subtle milestone haptics at 33 and 100 plus automatic integration into your daily Worship Dashboard.",
+          "points": [
+            "Free mode for open Dhikr or Wird mode for focused daily targets.",
+            "Zero ads interrupting remembrance.",
+            "Instant local response with no internet required."
+          ]
+        }
+      ],
+      "table": {
+        "colFeature": "Feature / Module",
+        "colSpec": "Verified Sources & Capabilities in Noorak",
+        "colOffline": "Offline & Privacy",
+        "rows": [
+          {
+            "feature": "Prophetic Hadith Catalog",
+            "spec": "16,674 Hadiths in dedicated Drift SQLite indexed with FTS5 full-text search",
+            "offline": "100% Offline"
+          },
+          {
+            "feature": "Salawat Reminder (+1)",
+            "spec": "Periodic 'Salli Ala Muhammad ﷺ' notification with Quiet Hours & counter",
+            "offline": "100% Offline"
+          },
+          {
+            "feature": "Timed Azkar Suite",
+            "spec": "Morning, Evening, Post-Prayer, Sleep & Wake Azkar synced with lockscreen",
+            "offline": "100% Offline"
+          },
+          {
+            "feature": "Duas Library & Tasbeeh",
+            "spec": "Categorized Quranic/Prophetic Duas + Free/Wird Tasbeeh with 33/100 haptics",
+            "offline": "100% Offline"
+          },
+          {
+            "feature": "Script Authenticity",
+            "spec": "Sacred Arabic texts remain intact even when UI is switched to English",
+            "offline": "Enforced across app"
+          }
+        ]
+      },
+      "faqSection": {
+        "eyebrow": "Hadith & Dhikr FAQ",
+        "title": "Answers about Hadith collections, Salawat & Azkar",
+        "items": [
+          {
+            "q": "How many Hadiths are bundled and which classical works are included?",
+            "a": "Noorak bundles 16,674 authentic Hadiths locally across major collections including Sahih al-Bukhari, Sahih Muslim, Al-Nawawi's 40, and Riyad al-Salihin."
+          },
+          {
+            "q": "Will the Salawat reminder ring while I am sleeping?",
+            "a": "You can set custom Quiet Hours in settings so periodic 'Salli Ala Muhammad ﷺ' notifications pause cleanly overnight."
+          },
+          {
+            "q": "Why are Sleep Azkar and Waking-Up Azkar separated?",
+            "a": "Separating them makes evening and pre-dawn remembrance effortless without scrolling past irrelevant cards, while Home surfaces current-time Azkar automatically."
+          },
+          {
+            "q": "Does FTS5 Hadith search require internet access?",
+            "a": "No. The SQLite FTS5 index runs entirely on-device so searching all 16,674 Hadiths stays instantaneous even in Airplane Mode."
+          }
+        ]
+      }
+    },
+    "quran": {
+      "slug": "/quran-islamic-tools",
+      "shortLabel": "Quran, Hijri, Ramadan & Zakat",
+      "shortDesc": "114-Surah Uthmani Mushaf offline, Daily Wird & Khatma, Hijri calendar (±4d), Ramadan & Zakat.",
+      "seo": {
+        "title": "Uthmani Quran (114 Surahs), Daily Wird, Hijri, Ramadan & Zakat — Noorak",
+        "description": "Read the complete 114-Surah Uthmani Quran offline in Amiri calligraphy with Daily Wird & Khatma tracking, Worship Dashboard, Hijri (±4d), Ramadan & Zakat tools.",
+        "keywords": [
+          "Uthmani Quran 114 Surahs offline",
+          "daily Quran Wird Khatma app",
+          "Hijri calendar crescent offset",
+          "Ramadan Imsakiyah Suhoor app",
+          "Makkah Eid Takbeerat",
+          "Zakat calculator Islamic app",
+          "ad-free Quran reader"
+        ]
+      },
+      "eyebrow": "Pillar 03 • Holy Quran & Islamic Seasons",
+      "title": "Complete Uthmani Quran, Daily Wird Tracking & Seasonal Islamic Companions",
+      "subtitle": "Read all 114 Surahs and 30 Juz in bundled Amiri calligraphy on restful nocturnal surfaces, paired with Daily Wird Khatma progress, Hijri calendar (±4d), Ramadan tools, and Zakat calculation.",
+      "highlights": [
+        {
+          "metric": "114",
+          "title": "Complete Uthmani Mushaf in Bundled Amiri Script",
+          "desc": "Navigate all 114 Surahs and 30 Juz smoothly offline with fast verse/Surah search, high-contrast nocturnal surfaces, bookmarks, and instant last-read resume.",
+          "points": [
+            "Amiri and Cairo typography bundled locally with zero network requests.",
+            "Quranic Arabic text always remains un-substituted across UI languages.",
+            "Zero distracting banners or pop-up ads during recitation."
+          ]
+        },
+        {
+          "metric": "📖",
+          "title": "Daily Quran Wird & Private Worship Dashboard",
+          "desc": "Set your daily reading target with a refined Editorial Card on Home, and review prayer, fasting, Tasbeeh, Salawat, and Khatma streaks locally.",
+          "points": [
+            "One-tap resume takes you straight back to your active Mushaf position.",
+            "Weekly and monthly worship reflections saved strictly in local storage.",
+            "Integrates cleanly with Post-Prayer Check-In logging."
+          ]
+        },
+        {
+          "metric": "±4d",
+          "title": "Full Hijri Calendar & ±4 Days Crescent Offset",
+          "desc": "View monthly Hijri dates, Islamic occasions, and prayer timings for any chosen day while tuning crescent sighting offsets from -4 to +4 days for your region.",
+          "points": [
+            "Highlights White Days, Mondays/Thursdays fasting, and sacred seasons.",
+            "Live synchronization with Home hero date and occasion pills.",
+            "Computes cleanly offline without external calendar APIs."
+          ]
+        },
+        {
+          "metric": "🌙",
+          "title": "Ramadan Mode, Eid Takbeerat & Zakat Calculator",
+          "desc": "Purpose-built seasonal tools: astronomical Ramadan Imsakiyah, customizable Suhoor/Taraweeh/Odd-Night alerts, Makkah Eid Takbeerat, and local Zakat calculation.",
+          "points": [
+            "Bundled Makkah Sanctuary Eid Takbeerat (Sheikh Ali Mullah) plus Eid Sunnahs.",
+            "Granular settings toggles for Suhoor and Last-Ten-Nights alerts.",
+            "Clear local Zakat estimation tool free of trackers or external uploads."
+          ]
+        }
+      ],
+      "table": {
+        "colFeature": "Quran / Seasonal Tool",
+        "colSpec": "Capabilities in Noorak",
+        "colOffline": "Offline & Storage",
+        "rows": [
+          {
+            "feature": "Complete Holy Quran",
+            "spec": "114 Surahs, 30 Juz, Uthmani Amiri script, bookmarks & Surah/Ayah search",
+            "offline": "100% Offline • Ad-Free"
+          },
+          {
+            "feature": "Daily Wird & Worship Analytics",
+            "spec": "Wird progress card, 5-prayer log, fasting, Tasbeeh & Salawat streaks",
+            "offline": "Private Drift DB"
+          },
+          {
+            "feature": "Hijri Calendar",
+            "spec": "Full monthly grid, daily timings & -4 to +4 day crescent offset",
+            "offline": "100% Offline"
+          },
+          {
+            "feature": "Ramadan, Eid & Zakat",
+            "spec": "Imsakiyah, Suhoor/Taraweeh alerts, Makkah Eid Takbeerat & Zakat math",
+            "offline": "100% Offline"
+          }
+        ]
+      },
+      "faqSection": {
+        "eyebrow": "Quran & Seasons FAQ",
+        "title": "Answers about the Mushaf, Wird, Hijri & Zakat",
+        "items": [
+          {
+            "q": "Do I need to download Quran pages or fonts separately after installing?",
+            "a": "No. The complete 114-Surah text and Amiri/Cairo fonts are bundled inside Noorak so reading works immediately offline."
+          },
+          {
+            "q": "Why does Noorak include a ±4 days Hijri crescent offset?",
+            "a": "Official crescent sightings vary across regions; adjusting the offset from -4 to +4 days aligns White Days, Ramadan, and Eid dates accurately with your local authority."
+          },
+          {
+            "q": "Is my Khatma progress, fasting log, or Zakat data synced to any cloud?",
+            "a": "No. Noorak requires no login and keeps all personal worship and Zakat records strictly on your device."
+          },
+          {
+            "q": "Does switching the app UI to English translate Quran verses inside the Mushaf?",
+            "a": "UI labels switch to English while Quranic verses and sacred texts remain in authentic Arabic script."
+          }
+        ]
+      }
+    }
+  }
+}

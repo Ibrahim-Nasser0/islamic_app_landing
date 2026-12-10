@@ -192,6 +192,38 @@ export function FooterSection({
             </div>
           </div>
 
+          {/* Focused Islamic Topic Hubs Strip */}
+          <div className="mt-8 rounded-2xl border border-[#D8B467]/15 bg-[#09120F]/90 px-4 py-4 sm:px-6">
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-center gap-2">
+                <RubElHizbMark className="h-3 w-3 shrink-0 text-[#D8B467]" />
+                <span className="text-xs font-bold tracking-wide text-[#F5DFA4]">
+                  {f.colTopics}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href={buildLocalizedPath(locale, "/prayer-times-adhan")}
+                  className="rounded-xl border border-[#D8B467]/20 bg-[#0D1915] px-3 py-1.5 text-xs font-medium text-[#B8C7BF] transition-colors hover:border-[#D8B467]/50 hover:text-[#F6E2A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
+                >
+                  {f.topicLinks.prayer}
+                </Link>
+                <Link
+                  href={buildLocalizedPath(locale, "/hadith-prophetic-sunnah")}
+                  className="rounded-xl border border-[#D8B467]/20 bg-[#0D1915] px-3 py-1.5 text-xs font-medium text-[#B8C7BF] transition-colors hover:border-[#D8B467]/50 hover:text-[#F6E2A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
+                >
+                  {f.topicLinks.hadith}
+                </Link>
+                <Link
+                  href={buildLocalizedPath(locale, "/quran-islamic-tools")}
+                  className="rounded-xl border border-[#D8B467]/20 bg-[#0D1915] px-3 py-1.5 text-xs font-medium text-[#B8C7BF] transition-colors hover:border-[#D8B467]/50 hover:text-[#F6E2A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B467]"
+                >
+                  {f.topicLinks.quran}
+                </Link>
+              </div>
+            </div>
+          </div>
+
           {/* Closing Framed Waqf Crest */}
           <div className="relative mt-10 overflow-hidden rounded-2xl border border-[#D8B467]/20 bg-[#0A1410]/90 px-5 py-6 text-center sm:px-8">
             <ManuscriptCorners color="rgba(216, 180, 103, 0.28)" />

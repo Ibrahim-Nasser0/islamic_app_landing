@@ -6,6 +6,7 @@ import { getLatestReleaseInfo } from "@/lib/github-release";
 import {
   getCommonMessages,
   getFeaturesMessages,
+  getTopicsMessages,
   isValidLocale,
 } from "@/lib/i18n";
 import { getLandingDynamicData } from "@/lib/landing-data";
@@ -31,6 +32,7 @@ export async function generateMetadata({
     title: features.seo.title,
     description: features.seo.description,
     siteName: common.seo.siteName,
+    keywords: features.seo.keywords,
   });
 }
 
@@ -44,9 +46,10 @@ export default async function FeaturesPage({
     notFound();
   }
 
-  const [common, features, release, dynamicData] = await Promise.all([
+  const [common, features, topics, release, dynamicData] = await Promise.all([
     getCommonMessages(locale),
     getFeaturesMessages(locale),
+    getTopicsMessages(locale),
     getLatestReleaseInfo(),
     getLandingDynamicData(),
   ]);
@@ -59,6 +62,10 @@ export default async function FeaturesPage({
     pageType: "CollectionPage",
     homeLabel: common.nav.home,
     pageLabel: common.nav.features,
+    itemList: features.items.map((item) => ({
+      name: item.title,
+      description: item.desc,
+    })),
   });
 
   return (
@@ -68,6 +75,7 @@ export default async function FeaturesPage({
         locale={locale}
         common={common}
         messages={features}
+        topics={topics}
         releaseVersion={release.version}
         downloadCount={dynamicData.downloadCount}
       />

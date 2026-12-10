@@ -32,6 +32,12 @@
     "downloadsLabel": "downloads",
     "colSections": "On This Page",
     "colPages": "Pages & Guides",
+    "colTopics": "Islamic Topics",
+    "topicLinks": {
+      "prayer": "Prayer Times, Adhan & Qibla",
+      "hadith": "Prophet ﷺ Hadith, Salawat & Azkar",
+      "quran": "Quran, Hijri, Ramadan & Zakat"
+    },
     "links": {
       "features": "All Features (15)",
       "about": "About Noorak",
