@@ -31,7 +31,7 @@ interface HeroHomeScreenMockupProps {
 }
 
 /**
- * Full-height, pixel-faithful interactive replica of the real Zad Al-Muslim
+ * Full-height, pixel-faithful interactive replica of the real Noorak
  * Home screen (App Bar, Kaaba Atmospheric Hero Card + Daily Dock, Today's
  * Prayers Cards, 4 Octagonal Quick Actions, and floating MorphingNavBar).
  */

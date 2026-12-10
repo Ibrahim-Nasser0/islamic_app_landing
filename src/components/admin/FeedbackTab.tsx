@@ -72,7 +72,7 @@ function buildPrefilledGithubIssueUrl(item: FeedbackItem): string {
     item.app_version ? `**App Version:** ${item.app_version}` : "",
     item.device_info ? `**Device:** ${item.device_info}` : "",
     `**Locale:** ${item.locale}`,
-    `_Triaged from Zad Al-Muslim Admin Panel_`,
+    `_Triaged from Noorak Admin Panel_`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -302,7 +302,7 @@ export function FeedbackTab({
 
   const handleExportCsv = () => {
     downloadCsv(
-      `zad-feedback-${new Date().toISOString().slice(0, 10)}.csv`,
+      `noorak-feedback-${new Date().toISOString().slice(0, 10)}.csv`,
       [
         "ID",
         "Category",

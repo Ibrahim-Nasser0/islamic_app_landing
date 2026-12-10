@@ -1,6 +1,6 @@
 {
   "seo": {
-    "title": "Zad Al-Muslim — Prayer Times, Native Adhan & Quran",
+    "title": "Noorak — Prayer Times, Native Adhan & Quran",
     "description": "Offline astronomical prayer times, native lockscreen Adhan engine, morning & evening Azkar, and the complete Uthmani Quran — open-source Sadaqah Jariyah."
   },
   "sectionRail": {
@@ -19,8 +19,8 @@
   },
   "hero": {
     "waqfBadge": "Sadaqah Jariyah • 100% Free & Ad-Free",
-    "verse": "﴿ وَتَزَوَّدُوا فَإِنَّ خَيْرَ الزَّادِ التَّقْوَىٰ ﴾",
-    "verseSource": "Al-Baqarah: 197",
+    "verse": "﴿ رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا ﴾",
+    "verseSource": "At-Tahrim: 8",
     "title": "Your daily worship in a calm, nocturnal, trustworthy sanctuary",
     "subtitle": "Offline astronomical prayer times, native Adhan playback that completes over the lockscreen, interactive morning & evening Azkar, and the complete Uthmani Quran — zero ads.",
     "downloadApk": "Download Android APK",
@@ -372,7 +372,7 @@
         "name": "Honor / Huawei (MagicOS)",
         "steps": [
           "Open Settings → Apps → App Launch.",
-          "Disable automatic management for Zad Al-Muslim and enable Auto-launch, Secondary launch & Run in background.",
+          "Disable automatic management for Noorak and enable Auto-launch, Secondary launch & Run in background.",
           "In App Settings → Fix Settings, enable Lockscreen display permission."
         ]
       },
@@ -390,7 +390,7 @@
         "name": "Samsung (OneUI)",
         "steps": [
           "Open App Info → Battery → select Unrestricted.",
-          "Ensure Zad Al-Muslim is excluded from Sleeping or Deep Sleeping apps.",
+          "Ensure Noorak is excluded from Sleeping or Deep Sleeping apps.",
           "Verify Notifications and Alarms & Reminders permissions remain allowed."
         ]
       }
@@ -414,9 +414,9 @@
   },
   "timeline": {
     "eyebrow": "Release Timeline",
-    "title": "A living timeline of every Zad Al-Muslim release",
+    "title": "A living timeline of every Noorak release",
     "subtitle": "Follow new features, refinements, and reliability improvements shipped in each version.",
-    "fallbackTitle": "Current Release of Zad Al-Muslim",
+    "fallbackTitle": "Current Release of Noorak",
     "fallbackSummary": "Includes native lockscreen Adhan & Azkar, astronomical prayer times, Uthmani Quran, and Qibla compass.",
     "latestBadge": "Latest",
     "downloadBtn": "Download Build",
@@ -436,7 +436,7 @@
   "feedbackSection": {
     "eyebrow": "We Listen Carefully",
     "title": "Have a complaint, bug report, or feature idea?",
-    "subtitle": "Your feedback directly shapes the next update of Zad Al-Muslim. No account required—pick a category and write directly.",
+    "subtitle": "Your feedback directly shapes the next update of Noorak. No account required—pick a category and write directly.",
     "categories": [
       {
         "id": "bug",
@@ -477,7 +477,7 @@
     "title": "Clear answers before you install",
     "items": [
       {
-        "q": "Is Zad Al-Muslim completely free with zero ads or tracking?",
+        "q": "Is Noorak completely free with zero ads or tracking?",
         "a": "Yes. It is 100% free, ad-free, and tracker-free, built as an open-source ongoing charity (Sadaqah Jariyah)."
       },
       {
@@ -500,7 +500,7 @@
   },
   "downloadSection": {
     "badge": "Latest Build Hosted on GitHub Releases",
-    "title": "Download Zad Al-Muslim Now",
+    "title": "Download Noorak Now",
     "subtitle": "Install the direct APK on Android 8.0+ — automatically matched to your device processor for a lighter download.",
     "primaryBtn": "Download Latest APK",
     "allReleases": "All Releases",

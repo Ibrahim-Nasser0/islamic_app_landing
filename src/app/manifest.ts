@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "زاد المسلم | Zad Al-Muslim",
-    short_name: "زاد المسلم",
+    name: "نُورَك | Noorak",
+    short_name: "نُورَك",
     description:
       "مواقيت صلاة فلكية دقيقة، أذان أصلي فوق شاشة القفل، أذكار الصباح والمساء، والمصحف الشريف بالرسم العثماني — صدقة جارية بلا إعلانات.",
     start_url: "/",

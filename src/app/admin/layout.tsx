@@ -3,7 +3,7 @@ import "@/app/globals.css";
 import { sanctuaryFontClasses } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: "لوحة إدارة زاد المسلم | Zad Al-Muslim Admin",
+  title: "لوحة إدارة نُورَك | Noorak Admin",
   robots: { index: false, follow: false },
   icons: {
     icon: "/images/app_logo.png",

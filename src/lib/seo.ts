@@ -4,7 +4,9 @@ import { buildLocalizedPath, Locale } from "@/lib/i18n";
 
 const SEO_KEYWORDS: Record<Locale, string[]> = {
   ar: [
-    "زاد المسلم",
+    "نُورَك",
+    "نورك",
+    "تطبيق نُورَك",
     "تطبيق أذان",
     "مواقيت الصلاة",
     "القرآن الكريم",
@@ -15,7 +17,8 @@ const SEO_KEYWORDS: Record<Locale, string[]> = {
     "تحميل APK أندرويد",
   ],
   en: [
-    "Zad Al-Muslim",
+    "Noorak",
+    "Noorak app",
     "Adhan app",
     "offline prayer times",
     "lockscreen Adhan",

@@ -1,6 +1,6 @@
 export const siteConfig = {
-  appNameAr: "زاد المسلم",
-  appNameEn: "Zad Al-Muslim",
+  appNameAr: "نُورَك",
+  appNameEn: "Noorak",
   githubOwner: "Ibrahim-Nasser0",
   githubRepo: "islamic_app",
   get githubRepoUrl() {
@@ -25,6 +25,6 @@ export const siteConfig = {
     }
     return process.env.NODE_ENV === "development"
       ? "http://localhost:3000"
-      : "https://zad-almuslim-lac.vercel.app";
+      : "https://noorak.vercel.app";
   },
 } as const;

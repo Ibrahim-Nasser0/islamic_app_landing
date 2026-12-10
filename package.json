@@ -2,7 +2,7 @@
   "name": "islamic_app_landing",
   "version": "1.0.0",
   "private": true,
-  "description": "Zad Al-Muslim Official Landing Page",
+  "description": "Noorak Official Landing Page",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

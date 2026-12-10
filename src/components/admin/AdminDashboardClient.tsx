@@ -174,7 +174,7 @@ function AdminWorkspace({
             <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#D8B467]/50 bg-[#0D1E18] p-0.5 shadow-[inset_0_1px_0_rgba(245,223,164,0.2)]">
               <Image
                 src="/images/app_logo.png"
-                alt="زاد المسلم"
+                alt="نُورَك"
                 width={40}
                 height={40}
                 className="h-full w-full rounded-[9px] object-cover"
@@ -182,7 +182,7 @@ function AdminWorkspace({
             </div>
             <div>
               <p className="font-sacred text-base font-bold text-[#F4EFE4]">
-                زاد المسلم
+                نُورَك
               </p>
               <p className="text-[11px] text-[#D8B467]">لوحة القيادة</p>
             </div>

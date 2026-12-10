@@ -46,7 +46,7 @@ function buildGithubIssueUrl(params: {
     params.message,
     "",
     params.deviceInfo ? `**Device:** ${params.deviceInfo}` : "",
-    `_Submitted via Zad Al-Muslim Landing Page_`,
+    `_Submitted via Noorak Landing Page_`,
   ].filter(Boolean);
 
   const query = new URLSearchParams({

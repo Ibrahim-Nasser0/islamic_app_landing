@@ -117,7 +117,7 @@ export function AdminLoginForm({
           <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-[#D8B467]/50 bg-[#07100D] p-1">
             <Image
               src="/images/app_logo.png"
-              alt="زاد المسلم"
+              alt="نُورَك"
               width={56}
               height={56}
               className="h-full w-full rounded-xl object-cover"
@@ -125,7 +125,7 @@ export function AdminLoginForm({
           </div>
           <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#D8B467]">
             <RubElHizbMark className="h-3 w-3" />
-            <span>لوحة إدارة زاد المسلم</span>
+            <span>لوحة إدارة نُورَك</span>
           </div>
           <h1 className="font-sacred mt-1.5 text-2xl font-bold text-[#F4EFE4]">
             تسجيل دخول المشرف

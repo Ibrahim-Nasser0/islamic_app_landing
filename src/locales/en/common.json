@@ -1,5 +1,5 @@
 {
-  "brand": "Zad Al-Muslim",
+  "brand": "Noorak",
   "tagline": "Your Daily Sanctuary for Prayer, Dhikr & Quran",
   "skipToContent": "Skip to main content",
   "nav": {
@@ -25,7 +25,7 @@
   },
   "footer": {
     "waqf": "«When a person dies, their deeds end except for three: ongoing charity, beneficial knowledge, or a righteous child who prays for them» — Sahih Muslim",
-    "builtWith": "Zad Al-Muslim • Ongoing Charity (Sadaqah Jariyah) • 100% Free & Ad-Free",
+    "builtWith": "Noorak • Ongoing Charity (Sadaqah Jariyah) • 100% Free & Ad-Free",
     "privacyLink": "Privacy Policy (App & Web)",
     "brandDesc": "Your daily sanctuary for prayer times, native lockscreen Adhan, Quran, and Azkar — dedicated as an ad-free Sadaqah Jariyah.",
     "freeBadge": "Free & Ad-Free",
@@ -34,16 +34,16 @@
     "colPages": "Pages & Guides",
     "links": {
       "features": "All Features (15)",
-      "about": "About Zad Al-Muslim",
+      "about": "About Noorak",
       "guide": "Phone Adhan Setup Guide",
       "privacy": "Privacy Policy",
       "feedback": "Feedback & Bug Reports"
     }
   },
   "seo": {
-    "siteName": "Zad Al-Muslim",
-    "defaultTitle": "Zad Al-Muslim — Daily Sanctuary for Prayer, Dhikr & Quran",
-    "defaultDescription": "Zad Al-Muslim: Offline astronomical prayer times, native lockscreen Adhan that completes without cutting off, interactive morning & evening Azkar, and full Uthmani Quran — 100% free & ad-free.",
+    "siteName": "Noorak",
+    "defaultTitle": "Noorak — Daily Sanctuary for Prayer, Dhikr & Quran",
+    "defaultDescription": "Noorak: Offline astronomical prayer times, native lockscreen Adhan that completes without cutting off, interactive morning & evening Azkar, and full Uthmani Quran — 100% free & ad-free.",
     "ogDescription": "A complete ad-free Islamic sanctuary: native Adhan, Uthmani Quran, Azkar, Qibla, and nearby mosques."
   }
 }

@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "nodejs";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Zad Al-Muslim — Offline Islamic Companion";
+export const alt = "Noorak — Offline Islamic Companion";
 
 function readLogoDataUrl(): string | null {
   try {
@@ -61,7 +61,7 @@ export default async function OpenGraphImage() {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={logoSrc}
-                alt="Zad Al-Muslim"
+                alt="Noorak"
                 width={84}
                 height={84}
                 style={{
@@ -79,7 +79,7 @@ export default async function OpenGraphImage() {
                   letterSpacing: "-0.5px",
                 }}
               >
-                Zad Al-Muslim
+                Noorak
               </span>
               <span
                 style={{

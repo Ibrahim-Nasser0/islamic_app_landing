@@ -1,4 +1,4 @@
-# 🕊️ زاد المسلم — الموقع التعريفي الرسمي | Zad Al-Muslim Web
+# 🕊️ نُورَك — الموقع التعريفي الرسمي | Noorak Web
 
 <div align="center">
 
@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 
-**Official bilingual (`AR`/`EN`) landing site, smart APK download router, privacy portal, and maintainer dashboard for [Zad Al-Muslim](https://github.com/Ibrahim-Nasser0/islamic_app).**
+**Official bilingual (`AR`/`EN`) landing site, smart APK download router, privacy portal, and maintainer dashboard for [Noorak](https://github.com/Ibrahim-Nasser0/islamic_app).**
 
 </div>
 
@@ -39,6 +39,7 @@ npm run dev
 | المسار (`AR` / `EN`) | الدور |
 | :--- | :--- |
 | `/` و `/en` | الصفحة الرئيسية: عرض المميزات، جولة التطبيق، معاينة الأذان والأذكار، الموثوقية، التحديثات، التحميل، والملاحظات. |
+| `/features` و `/en/features` | دليل القدرات الشامل للـ 15 ميزة مع تصفية ذكية وجدول مقارنة. |
 | `/about` و `/en/about` | رسالة التطبيق، الركائز، والمصادر الشرعية والتقنية (بما فيها مصدر الصوتيات `islamweb.net`). |
 | `/guide` و `/en/guide` | دليل ضبط صلاحيات الأذان والبطارية وشاشة القفل لهواتف Honor / Huawei / Xiaomi / Samsung و iOS. |
 | `/privacy` و `/en/privacy` | **سياسة الخصوصية الموحّدة** (التطبيق + الويب) — صالحة للاستخدام كرابط سياسة الخصوصية في Google Play Console. |
@@ -67,7 +68,7 @@ npm run dev
 islamic_app_landing/
 ├── public/
 │   ├── audio/              # عينات الأذان المرجعية (islamweb.net)
-│   ├── images/             # شعار زاد المسلم الرسمي
+│   ├── images/             # شعار نُورَك الرسمي
 │   └── screenshots/        # لقطات شاشة اختيارية (src/config/screenshots.ts)
 ├── src/
 │   ├── app/                # Next.js App Router ([locale], admin, api, sitemap, robots)
@@ -113,4 +114,4 @@ npm run start   # تشغيل نسخة الإنتاج محلياً
 
 ## 🤲 وقف خيري مفتوح المصدر
 
-هذا الموقع جزء من منظومة **زاد المسلم** — مجاني تماماً دون إعلانات أو تتبع تجاري.
+هذا الموقع جزء من منظومة **نُورَك (Noorak)** — مجاني تماماً دون إعلانات أو تتبع تجاري.

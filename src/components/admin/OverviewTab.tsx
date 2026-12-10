@@ -78,7 +78,7 @@ export function OverviewTab({
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#D8B467]/30 bg-[#07100D]/70 px-3 py-1 text-[11px] font-semibold text-[#E5C67E]">
               <RubElHizbMark className="h-3 w-3" />
-              <span>مركز قيادة زاد المسلم</span>
+              <span>مركز قيادة نُورَك</span>
             </div>
             <h2 className="font-sacred mt-3 text-2xl font-bold text-[#F4EFE4] sm:text-3xl">
               مرحباً بك في لوحة الإدارة
