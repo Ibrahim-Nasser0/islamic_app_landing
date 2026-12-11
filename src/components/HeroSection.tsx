@@ -174,7 +174,7 @@ export function HeroSection({
           {showQr && (
             <div className="mt-4 inline-flex items-center gap-4 rounded-2xl border border-[#D8B467]/40 bg-[#0D1915] p-4 shadow-lg">
               <div className="rounded-xl bg-white p-2">
-                <QrCodeBox value={qrHref} size={96} />
+                <QrCodeBox value={qrHref} size={96} label={t.scanQr} />
               </div>
               <div className="max-w-[215px] text-xs leading-relaxed text-[#92A49B]">
                 <p className="font-bold text-[#F2EFE9]">{t.scanQr}</p>

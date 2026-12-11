@@ -229,7 +229,7 @@ export function DownloadSection({
             </div>
 
             <div className="my-5 rounded-xl border border-[#D8B467]/45 bg-white p-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
-              <QrCodeBox value={qrUrl} size={156} />
+              <QrCodeBox value={qrUrl} size={156} label={t.qrLabel} />
             </div>
 
             <div className="w-full border-t border-[#D8B467]/15 pt-3.5">
