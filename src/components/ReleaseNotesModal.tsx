@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { Download, ExternalLink, X } from "lucide-react";
 import { ApkArch, ApkVariant } from "@/lib/device-apk";
 import { buildTrackedDownloadPath } from "@/lib/download-url";
+import { formatUtcDate } from "@/lib/format";
 import { ReleaseDownloadInfo } from "@/lib/github-release";
 import { HomeMessages, Locale } from "@/lib/i18n";
 import {
@@ -39,7 +40,6 @@ export function ReleaseNotesModal({
 }: ReleaseNotesModalProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-  const isAr = locale === "ar";
 
   useEffect(() => {
     if (!open) return;
@@ -91,14 +91,7 @@ export function ReleaseNotesModal({
   if (!open) return null;
 
   const formattedDate = release.publishedAt
-    ? new Date(release.publishedAt).toLocaleDateString(
-        isAr ? "ar-EG" : "en-US",
-        {
-          year: "numeric",
-          month: "short",
-          day: "numeric",
-        }
-      )
+    ? formatUtcDate(release.publishedAt, locale)
     : null;
 
   const displaySizeMb = matchedVariant?.sizeMb ?? release.fileSizeMb;

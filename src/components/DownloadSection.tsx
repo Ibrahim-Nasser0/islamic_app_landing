@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { ApkArch, resolveApkVariant } from "@/lib/device-apk";
 import { buildTrackedDownloadPath } from "@/lib/download-url";
+import { formatNumber } from "@/lib/format";
 import { ReleaseDownloadInfo } from "@/lib/github-release";
 import { HomeMessages, Locale } from "@/lib/i18n";
 import {
@@ -50,7 +51,6 @@ export function DownloadSection({
   const detection = ctx?.detection ?? null;
   const downloadCount = ctx?.downloadCount ?? initialDownloadCount;
 
-  const isAr = locale === "ar";
   const [sharedCopied, setSharedCopied] = useState(false);
   const [shaCopied, setShaCopied] = useState(false);
   const [selectedArchOverride, setSelectedArchOverride] =
@@ -142,9 +142,8 @@ export function DownloadSection({
                     <Download className="h-3 w-3 text-[#2A8772]" />
                     <span>
                       <CountUpMetric
-                        value={downloadCount.toLocaleString(
-                          isAr ? "ar-EG" : "en-US"
-                        )}
+                        value={formatNumber(downloadCount, locale)}
+                        locale={locale}
                         className="tabular-nums"
                       />{" "}
                       {t.downloadsLabel}

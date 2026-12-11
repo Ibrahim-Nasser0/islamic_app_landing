@@ -16,6 +16,7 @@ import {
   detectDeviceApkArchClient,
   resolveApkVariant,
 } from "@/lib/device-apk";
+import { formatNumber } from "@/lib/format";
 import { Locale, HomeMessages } from "@/lib/i18n";
 import { ReleaseDownloadInfo } from "@/lib/github-release";
 
@@ -130,5 +131,5 @@ export function LiveDownloadNumber({
 }) {
   const ctx = useLandingState();
   const count = ctx ? ctx.downloadCount : initialCount;
-  return <>{count.toLocaleString(locale === "ar" ? "ar-EG" : "en-US")}</>;
+  return <>{formatNumber(count, locale)}</>;
 }

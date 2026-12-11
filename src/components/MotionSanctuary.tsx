@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { formatNumber, parseFormattedInteger } from "@/lib/format";
 import { Locale } from "@/lib/i18n";
 
 /**
@@ -206,14 +207,17 @@ export function ParallaxWatermark({
  */
 export function CountUpMetric({
   value,
+  locale = "en",
   className = "",
 }: {
   value: string;
+  locale?: Locale;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const hasDigits = /^[0-9,]+$/.test(value.trim());
-  const target = hasDigits ? Number.parseInt(value.replace(/,/g, ""), 10) : 0;
+  const parsedTarget = parseFormattedInteger(value);
+  const hasDigits = parsedTarget !== null && parsedTarget > 0;
+  const target = parsedTarget ?? 0;
   const [display, setDisplay] = useState(value);
   const animatedRef = useRef(false);
 
@@ -234,7 +238,7 @@ export function CountUpMetric({
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
         const current = Math.round(eased * target);
-        setDisplay(current.toLocaleString("en-US"));
+        setDisplay(formatNumber(current, locale));
         if (t < 1) {
           window.requestAnimationFrame(tick);
         } else {
@@ -257,7 +261,7 @@ export function CountUpMetric({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [hasDigits, target, value]);
+  }, [hasDigits, locale, target, value]);
 
   return (
     <span ref={ref} className={className}>

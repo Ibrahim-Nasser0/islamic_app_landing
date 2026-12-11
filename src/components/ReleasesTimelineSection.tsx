@@ -9,7 +9,9 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { buildTrackedDownloadPath } from "@/lib/download-url";
+import { formatUtcDate } from "@/lib/format";
 import { ReleaseDownloadInfo } from "@/lib/github-release";
 import { HomeMessages, Locale } from "@/lib/i18n";
 import {
@@ -93,9 +95,10 @@ export function ReleasesTimelineSection({
             is_featured: true,
             is_published: true,
             released_at:
-              latestFallback.publishedAt ?? new Date().toISOString(),
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
+              latestFallback.publishedAt ??
+              `${siteConfig.contentLastUpdatedIso}T00:00:00.000Z`,
+            created_at: `${siteConfig.contentLastUpdatedIso}T00:00:00.000Z`,
+            updated_at: `${siteConfig.contentLastUpdatedIso}T00:00:00.000Z`,
           },
         ];
 
@@ -168,10 +171,7 @@ export function ReleasesTimelineSection({
                 ? item.highlights_en
                 : item.highlights_ar;
 
-            const dateStr = new Date(item.released_at).toLocaleDateString(
-              isAr ? "ar-EG" : "en-US",
-              { year: "numeric", month: "short", day: "numeric" }
-            );
+            const dateStr = formatUtcDate(item.released_at, locale);
 
             const isLatest = idx === 0 || item.is_featured;
             const isLit = idx <= activeIdx;

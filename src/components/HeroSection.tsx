@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildTrackedDownloadPath } from "@/lib/download-url";
+import { formatNumber } from "@/lib/format";
 import { ReleaseDownloadInfo } from "@/lib/github-release";
 import { HomeMessages, Locale } from "@/lib/i18n";
 import {
@@ -220,7 +221,7 @@ export function HeroSection({
               <div className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8B467]/30 bg-[#0D1915] px-3 py-1 text-[11px] font-semibold text-[#E5C67E]">
                 <Download className="h-3 w-3 text-[#D8B467]" />
                 <span>
-                  {downloadCount.toLocaleString(isAr ? "ar-EG" : "en-US")}{" "}
+                  {formatNumber(downloadCount, locale)}{" "}
                   {t.downloadsLabel}
                 </span>
               </div>
